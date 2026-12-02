@@ -4,7 +4,7 @@ Every notable change to Continuum, from the first release to the latest version.
 
 ---
 
-v1.4.1 — Nov 23, 2026
+v1.4.1 — Dec 02, 2026
 
 - Notes: Added daily review with spaced repetition, unfinished thoughts and time capsules, plus a Settings toggle.
 - Connections: Added related notes in the editor and shared-note discovery between entities.
