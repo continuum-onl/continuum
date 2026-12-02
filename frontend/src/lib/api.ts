@@ -393,6 +393,7 @@ export const authApi = {
     username?: string;
     theme?: "CLASSIC" | "CHARCOAL" | "LIGHT";
     language?: "en" | "es" | "pt" | "fr";
+    emailPreference?: "NONE" | "ESSENTIAL" | "ALL";
   }) => api.patch("/api/account/me", data),
   changePassword: (currentPassword: string, newPassword: string) =>
     api.post("/api/account/password/change", { currentPassword, newPassword }),
@@ -696,4 +697,6 @@ export const workspacesApi = {
   delete: (id: string) => api.delete(`/api/workspaces/${id}`),
   assign: (kind: "NOTE" | "ENTITY", id: string, workspaceIds: string[]) =>
     api.put("/api/workspaces/assign", { kind, id, workspaceIds }),
+  assignMany: (kind: "NOTE" | "ENTITY", ids: string[], workspaceIds: string[], operation: "ADD" | "MOVE") =>
+    api.put<{ updatedCount: number }>("/api/workspaces/assign/bulk", { kind, ids, workspaceIds, operation }),
 };

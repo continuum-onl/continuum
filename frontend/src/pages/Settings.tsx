@@ -15,6 +15,7 @@ import {
   ChatBubbleLeftEllipsisIcon,
   ChevronRightIcon,
   CodeBracketIcon,
+  CommandLineIcon,
   CurrencyDollarIcon,
   DocumentTextIcon,
   InformationCircleIcon,
@@ -29,9 +30,37 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { useTheme } from "@/contexts/ThemeContext";
 import { LanguageSelector } from "@/components/LanguageSelector";
 import { AppThemeSelector } from "@/components/AppThemeSelector";
+import { EmailPreferenceSelector } from "@/components/EmailPreferenceSelector";
 import { useExtrasText, useDeletionStatus } from "@/components/AccountExtras";
 import { useQueryClient } from "@tanstack/react-query";
 import { formatLocalizedDate } from "@/lib/date-format";
+import { Switch } from "@/components/ui/switch";
+import { isRevisitEnabled, setRevisitEnabled } from "@/lib/revisit-pref";
+
+const REVISIT_LABEL: Record<Lang, [string, string]> = {
+  pt: ["Revisão do dia", "Resgata notas antigas e pensamentos incompletos"],
+  en: ["Daily review", "Resurfaces old notes and unfinished thoughts"],
+  es: ["Revisión del día", "Recupera notas antiguas e ideas incompletas"],
+  fr: ["Revue du jour", "Fait ressurgir notes anciennes et pensées inachevées"],
+};
+
+function RevisitToggle({ lang }: { lang: Lang }) {
+  const [on, setOn] = useState(isRevisitEnabled);
+  const [label, desc] = REVISIT_LABEL[lang] ?? REVISIT_LABEL.en;
+  return (
+    <label className="-mx-3 flex h-16 cursor-pointer items-center gap-4 rounded-xl px-3 hover:bg-secondary/60">
+      <span className="min-w-0 flex-1">
+        <span className="block text-sm font-medium text-foreground/80">{label}</span>
+        <span className="mt-0.5 block truncate text-xs text-muted-foreground">{desc}</span>
+      </span>
+      <Switch
+        checked={on}
+        onCheckedChange={(v) => { setRevisitEnabled(v); setOn(v); }}
+        className="data-[state=unchecked]:bg-muted-foreground/30"
+      />
+    </label>
+  );
+}
 
 /* ------------------------------------------------------------------ */
 /* Constants                                                           */
@@ -266,8 +295,11 @@ export default function SettingsPage() {
         {/* 2. Preferências */}
         <Section title={title("preferences")}>
           <ActionRow icon={PencilSquareIcon} label={t("nav_editorSettings")} href="/editor" />
+          <ActionRow icon={CommandLineIcon} label={t("tips_title")} description={t("tips_desc")} href="/shortcuts" />
           <LanguageSelector />
           <AppThemeSelector />
+          <EmailPreferenceSelector />
+          <RevisitToggle lang={language as Lang} />
         </Section>
 
         {/* 3. Dados e Integrações */}

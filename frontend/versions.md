@@ -4,6 +4,19 @@ Every notable change to Continuum, from the first release to the latest version.
 
 ---
 
+v1.4.1 — Nov 23, 2026
+
+- Notes: Added daily review with spaced repetition, unfinished thoughts and time capsules, plus a Settings toggle.
+- Connections: Added related notes in the editor and shared-note discovery between entities.
+- Insights: Added daily Memories and email reminders; improved relevance and fixed category filters.
+- Workspaces: Improved switching and data isolation, redesigned the picker, and added rename, delete and bulk move actions.
+- Editor & Search: Added Markdown paste support and entity-based search; fixed copied text and unintended note date changes.
+- Dates & Billing: Fixed localized dates, timezone shifts, Vision pricing and workspace limit messages.
+- Android: Improved the return to the app after Google sign-in.
+- Performance: Reduced startup requests, deferred heavy screens and improved typing and scrolling.
+
+---
+
 v1.4.0 — Oct 31, 2026
 
 - Workspaces: Added workspace system to separate notes, entities, and projects into isolated environments (BETA).

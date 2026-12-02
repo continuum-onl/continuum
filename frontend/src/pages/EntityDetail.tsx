@@ -1,3 +1,4 @@
+import { coOccurrences } from "@/lib/revisit";
 import { useEffect, useState } from "react";
 import { useIsRestoring } from "@tanstack/react-query";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -30,13 +31,14 @@ import { qk, STALE } from "@/lib/queries";
 import { WorkspaceAssign } from "@/components/WorkspaceSwitcher";
 import { useWorkspaceText } from "@/lib/workspace-text";
 import { MAX_ENTITY_DESCRIPTION_LENGTH } from "@/lib/entity-description";
-import { formatLocalizedDate, getDateLocale } from "@/lib/date-format";
+import { formatLocalizedDate } from "@/lib/date-format";
+import { LocalizedDateInput } from "@/components/ui/localized-date-input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 
 interface EntityData { id: string; title: string; type: string; description?: string; trackingDates?: string[]; createdAt: string; workspaceIds?: string[]; }
 
-interface RelatedNote { id: string; title: string; createdAt: string; updatedAt: string; }
+interface RelatedNote { id: string; title: string; createdAt: string; updatedAt: string; entityIds?: string[] }
 
 const entityTitleClassName = "w-full min-w-0 font-serif text-3xl leading-tight tracking-tight text-foreground sm:text-5xl";
 
@@ -69,6 +71,7 @@ export default function EntityDetail() {
   const [newDescription, setNewDescription] = useState("");
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [showAllNotes, setShowAllNotes] = useState(false);
+  const [pair, setPair] = useState<string | null>(null);
   const [showAllEntities, setShowAllEntities] = useState(false);
   const [trackingDateBusy, setTrackingDateBusy] = useState(false);
   const [relatedNotes, setRelatedNotes] = useState<RelatedNote[]>(() => id ? queryClient.getQueryData<RelatedNote[]>(qk.entityNotes(id)) ?? [] : []);
@@ -394,6 +397,37 @@ export default function EntityDetail() {
         )}
       </EntitySection>
 
+      {(() => {
+        const names = new Map(relatedEntities.map((e) => [e.id, e.title]));
+        const co = coOccurrences(entity.id, relatedNotes).filter((c) => names.has(c.id)).slice(0, 4);
+        if (!co.length) return null;
+        const label = ({ pt: "Aparece junto com frequência", en: "Often appears with", es: "Aparece junto con frecuencia", fr: "Apparaît souvent avec" } as Record<string, string>)[language] ?? "Often appears with";
+        return (
+          <EntitySection title={label}>
+            <div className="flex flex-wrap gap-2 px-1">
+              {co.map((c) => (
+                <Button key={c.id} variant={pair === c.id ? "default" : "outline"} size="sm" className="rounded-full" aria-pressed={pair === c.id} onClick={() => setPair(pair === c.id ? null : c.id)}>
+                  {names.get(c.id)} <span className="text-muted-foreground">{c.pct}%</span>
+                </Button>
+              ))}
+            </div>
+            {pair && (
+              <div className="px-1 pt-2">
+                {relatedNotes.filter((n) => n.entityIds?.includes(pair)).map((note) => (
+                  <EntityLinkRow
+                    key={note.id}
+                    icon={<StickyNote className="h-3.5 w-3.5" />}
+                    title={note.title || t("notes_untitled")}
+                    meta={t("ent_updated", { date: formatLocalizedDate(note.updatedAt, language) })}
+                    onClick={() => navigate(`/notes/${note.id}`)}
+                  />
+                ))}
+              </div>
+            )}
+          </EntitySection>
+        );
+      })()}
+
       <EntitySection title={t("ent_connected_entities")} aside={relatedEntities.length}>
         <div className="px-1">
           {relatedEntities.length > 0 ? shownEntities.map((ent) => (
@@ -534,7 +568,7 @@ export default function EntityDetail() {
                   />
                   <div className="flex flex-col gap-2 border-t border-border/10 pt-4 sm:flex-row sm:items-center">
                     <span className="text-xs text-muted-foreground sm:mr-auto">{t("ent_log_other_date")}</span>
-                    <Input type="date" lang={getDateLocale(language)} value={trackDate} max={todayIso} onChange={(e) => setTrackDate(e.target.value)} className="h-9 w-full sm:w-auto" aria-label={t("tm_date")} />
+                    <LocalizedDateInput value={trackDate} max={todayIso} onChange={setTrackDate} className="h-9 w-full rounded-md border border-input bg-background sm:w-44" ariaLabel={t("tm_date")} />
                     <Button size="sm" variant="outline" className="h-9 rounded-xl" onClick={() => handleTrack(trackDate)} disabled={!trackDate || trackDate > todayIso || trackingDateBusy}>
                       {t("ent_save")}
                     </Button>
