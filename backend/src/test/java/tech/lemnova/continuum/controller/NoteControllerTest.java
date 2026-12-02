@@ -194,7 +194,7 @@ class NoteControllerTest {
             try {
                 String responseJson = objectMapper.writeValueAsString(
                     new NoteResponse("id", "userId", null, "title", List.of(), 
-                        objectMapper.readTree("{}"), "Research", 
+                        objectMapper.readTree("{}"), "Research", false,
                         java.time.Instant.now(), java.time.Instant.now(), List.of())
                 );
                 

@@ -30,7 +30,7 @@ export default defineConfig(() => {
       "import.meta.env.VITE_BUILD_VERSION": JSON.stringify(buildVersion),
     },
     build: {
-      outDir: path.resolve(__dirname, "../dist"),
+      outDir: path.resolve(__dirname, "dist"),
       emptyOutDir: true,
       rollupOptions: {
         input: {

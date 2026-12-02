@@ -1,5 +1,6 @@
 package tech.lemnova.continuum.application.service;
 
+import onl.continuum.continuum.application.service.NoteTypeService;
 import onl.continuum.continuum.domain.note.Note;
 import onl.continuum.continuum.domain.note.NoteType;
 import onl.continuum.continuum.domain.user.User;

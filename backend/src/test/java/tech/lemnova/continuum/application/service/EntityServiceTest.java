@@ -211,7 +211,7 @@ class EntityServiceTest {
         when(entityRepo.findById(entityId)).thenReturn(Optional.of(activity));
         when(entityRepo.save(any(Entity.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
-        Entity result = entityService.trackHabit(userId, entityId);
+        Entity result = entityService.trackActivity(userId, entityId);
 
         assertThat(result.getTrackingDates()).contains(java.time.LocalDate.now());
         verify(entityRepo, times(1)).save(activity);

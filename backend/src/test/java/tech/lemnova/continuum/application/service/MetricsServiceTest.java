@@ -99,8 +99,8 @@ class MetricsServiceTest {
         List<ScorePoint> history = metricsService.getUserScoreTimeline("user-1");
 
         assertThat(history).hasSize(3);
-        assertThat(history.get(0).date()).isEqual(twoDaysAgo);
-        assertThat(history.get(2).date()).isEqual(LocalDate.now());
+        assertThat(history.get(0).date()).isEqualTo(twoDaysAgo);
+        assertThat(history.get(2).date()).isEqualTo(LocalDate.now());
 
         ArgumentCaptor<UserScoreSnapshot> snapshotCaptor = ArgumentCaptor.forClass(UserScoreSnapshot.class);
         verify(scoreSnapshotRepo).save(snapshotCaptor.capture());

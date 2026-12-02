@@ -193,7 +193,7 @@ export const SideInspector = memo(function SideInspector({ isOpen, entity, onClo
     : "";
   const inspectorMobileHeight = `${mobilePanelHeight}px`;
   const inspectorMobileStyle = mobileBottomSheet
-    ? { "--mobile-inspector-height": inspectorMobileHeight } as React.CSSProperties
+    ? { "--mobile-inspector-height": inspectorMobileHeight, height: undefined }
     : undefined;
 
   const panel = (
