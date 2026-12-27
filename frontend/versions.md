@@ -5,6 +5,9 @@ Every notable change to Continuum, from the first release to the latest version.
 ---
 
 v1.5.0 — Dec 27, 2026
+- Fix npm lockfile for APK build
+
+v1.5.0 — Dec 27, 2026
 
 - Appearance: Unified navigation, lists, settings and dialogs across the app, with cleaner surfaces and subtle separators.
 - Themes: Charcoal now uses the former Classic palette and is the default; Classic is now Black, with pure black backgrounds and an OLED scrolling notice.
