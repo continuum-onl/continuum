@@ -4,7 +4,7 @@ Every notable change to Continuum, from the first release to the latest version.
 
 ---
 
-v1.5.0 — Dec 27, 2026
+v1.5.1 — Dec 27, 2026
 - Fix npm lockfile for APK build
 
 v1.5.0 — Dec 27, 2026
