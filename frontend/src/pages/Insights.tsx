@@ -132,7 +132,7 @@ function InsightRow({ item }: { item: InsightItem }) {
     <li className="flex items-center gap-2">
       <button
         onClick={item.onOpen}
-        className="group relative flex min-w-0 flex-1 items-center gap-4 py-4 text-left transition-colors hover:bg-foreground/[0.02]"
+        className="continuum-list-row group min-w-0 flex-1 items-center"
       >
         <ListRowContent
           icon={
@@ -197,7 +197,7 @@ function MemoryCard({ item, onOpen }: { item: MemoryItem; onOpen: () => void }) 
     <button
       type="button"
       onClick={onOpen}
-      className="group flex min-w-[260px] flex-col overflow-hidden rounded-xl border border-border/10 bg-card text-left transition-colors hover:border-border/25 hover:bg-accent/30 sm:min-w-0"
+      className="group flex min-w-[260px] flex-col overflow-hidden rounded-2xl bg-card text-left transition-colors hover:bg-accent/30 sm:min-w-0"
       aria-label={`${t("ins_memories_view_note")}: ${item.title}`}
     >
       {imageVisible && item.imageUrl && (
@@ -212,7 +212,7 @@ function MemoryCard({ item, onOpen }: { item: MemoryItem; onOpen: () => void }) 
         <Badge variant="outline" className="mb-3 rounded-sm border-border/10 bg-transparent font-mono text-[10px] text-muted-foreground">
           {memoryMilestoneLabel(item, t)}
         </Badge>
-        <h3 className="mb-2 font-serif text-lg font-semibold leading-snug text-foreground">
+        <h3 className="mb-2 text-lg font-semibold leading-snug text-foreground">
           {item.title || t("ins_untitled")}
         </h3>
         <p className="line-clamp-3 text-sm leading-relaxed text-muted-foreground">
@@ -241,7 +241,7 @@ function MemoriesSection() {
   return (
     <section className="mb-8 border-b border-border/10 pb-8" aria-labelledby="ins-memories-title">
       <div className="mb-4">
-        <h2 id="ins-memories-title" className="font-serif text-2xl text-foreground">
+        <h2 id="ins-memories-title" className="continuum-section-title">
           {t("ins_memories_title")}
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">{t("ins_memories_subtitle")}</p>
@@ -416,9 +416,10 @@ export default function Insights() {
   return (
     <AppLayout>
       <div className="relative min-h-full">
-        <main className="mx-auto min-h-full w-full max-w-5xl px-4 pb-8 pt-5 sm:px-6 lg:px-8 lg:pt-8">
+        <main className="mx-auto min-h-full w-full max-w-5xl px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
+            <header className="mb-6"><h1 className="continuum-page-title">{t("nav_insights")}</h1></header>
             {/* Evolução do score */}
-            <div className="-mx-4 mb-6 sm:-mx-2 lg:mx-0 lg:mb-8">
+            <div className="mb-6 lg:mb-8">
               <ScoreEvolutionSection />
             </div>
 
@@ -433,14 +434,14 @@ export default function Insights() {
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder={t("ins_searchAmong", { n: counts.all }) || `Search among ${counts.all} signals…`}
-                    className="h-12 w-full rounded-2xl bg-accent pl-11 text-[15px] placeholder:italic placeholder:text-muted-foreground"
+                    className="h-11 w-full rounded-xl bg-muted pl-11 text-[16px] placeholder:text-muted-foreground"
                   />
                 </div>
                 <Button
                   type="button"
                   variant="ghost"
                   size="icon"
-                  className="h-12 w-12 shrink-0 rounded-2xl bg-accent"
+                  className="h-11 w-11 shrink-0 rounded-xl bg-muted"
                   onClick={() => load(true)}
                   disabled={refreshing}
                   aria-label={t("ins_refresh")}
@@ -483,7 +484,7 @@ export default function Insights() {
                   </p>
                 </div>
               ) : (
-                <ul className="divide-y divide-border/10">
+                <ul className="continuum-list divide-y divide-border/10">
                   {filteredInsights.map((item) => (
                     <InsightRow key={`${item.kind}-${item.id}-${item.category}`} item={item} />
                   ))}

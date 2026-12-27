@@ -1,5 +1,6 @@
-import { useEffect, useState, useCallback, useSyncExternalStore } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { formatSeconds } from "@/lib/format-duration";
 import { timeTrackingApi } from '@/lib/api';
 
 export interface TimeEntry {
@@ -397,13 +398,7 @@ export const useTimeTracking = () => {
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['timeTracking'] }),
   });
 
-  const formatSeconds = useCallback((seconds: number): string => {
-    const s = Math.max(0, Math.floor(seconds));
-    const h = Math.floor(s / 3600);
-    const m = Math.floor((s % 3600) / 60);
-    const sec = s % 60;
-    return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
-  }, []);
+
 
   return {
     getTotalTime,

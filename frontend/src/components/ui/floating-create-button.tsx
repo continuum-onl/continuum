@@ -63,7 +63,7 @@ export function FloatingCreateButton({
         visible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0",
         className,
       )}
-      style={{ bottom: "calc(var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)) + 5.25rem)" }}
+      style={{ bottom: "calc(var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)) + 6rem)" }}
     >
       {leadingAction && (
         <div className="pointer-events-auto">
@@ -114,7 +114,7 @@ export function FloatingCreateButton({
           onClick();
         }}
         disabled={disabled}
-        className="pointer-events-auto relative isolate inline-flex items-center gap-2 overflow-hidden rounded-full bg-foreground px-6 py-3 text-[15px] font-medium text-background shadow-[0_10px_30px_rgba(0,0,0,0.45)] transition active:scale-95 disabled:opacity-60"
+        className="pointer-events-auto relative isolate inline-flex items-center gap-2 overflow-hidden min-h-11 rounded-2xl bg-primary px-5 py-3 text-[15px] font-medium text-primary-foreground shadow-[var(--notification-shadow)] transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.98] motion-reduce:transform-none disabled:opacity-60"
       >
         {onLongPress && (
           <span

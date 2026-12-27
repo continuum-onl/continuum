@@ -65,7 +65,7 @@ export function SubscriptionScreen({
         animate={{ y: 0 }}
         transition={{ duration: 0.7, ease: [0.32, 0.72, 0, 1] }}
         data-subscription-panel
-        className="relative z-10 flex w-[calc(100%+0.5rem)] flex-col items-center rounded-t-3xl bg-muted/60 px-6 pb-6 pt-12 backdrop-blur-xl sm:w-[calc(100%+1rem)] sm:px-8"
+        className="relative z-10 flex w-[calc(100%+0.5rem)] flex-col items-center rounded-t-2xl border border-border/10 bg-card/95 px-6 pb-6 pt-12 backdrop-blur-xl sm:w-[calc(100%+1rem)] sm:px-8"
       >
         <motion.img
           src={headerImageSrc}
@@ -77,17 +77,17 @@ export function SubscriptionScreen({
         />
 
         <div className="mt-4 text-center">
-          <h1 className="font-serif text-3xl tracking-tight text-foreground">
+          <h1 className="text-3xl font-semibold tracking-tight text-foreground">
             {appName} <span className="text-primary">{planType}</span>
           </h1>
           {currentPlanText && <p className="mt-1 text-[10px] uppercase tracking-[0.22em] text-muted-foreground">{currentPlanText}</p>}
         </div>
 
-        <ul className="mt-5 w-full space-y-2.5">
+        <ul className="mt-5 w-full divide-y divide-border/10">
           {features.map((feature, index) => (
             <motion.li
               key={feature.text}
-              className="flex items-center gap-3 text-sm text-muted-foreground"
+              className="flex items-center gap-3 py-3 text-sm text-muted-foreground"
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.4, delay: 0.45 + index * 0.07, ease: "easeOut" }}
@@ -113,7 +113,7 @@ export function SubscriptionScreen({
         )}
 
         {planDetails && planDetails.length > 0 && (
-          <dl className="mt-5 grid w-full grid-cols-2 gap-x-5 gap-y-4">
+          <dl className="mt-5 grid w-full grid-cols-2 gap-x-5 gap-y-4 rounded-2xl bg-muted/40 p-4">
             {planDetails.map((detail) => (
               <div key={detail.label} className="min-w-0">
                 <dt className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">{detail.label}</dt>

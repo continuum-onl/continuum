@@ -16,16 +16,15 @@ import { useAuth } from "@/contexts/AuthContext";
 import { authApi } from "@/lib/api";
 import { extractAuthTokensFromLocation, sanitizeAuthRedirectUrl } from "@/lib/auth-redirect";
 import { Loader2 } from "@/lib/heroicons";
-import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function GoogleCallback() {
   const { t } = useLanguage();
   const navigate = useNavigate();
   const { setTokens, refreshUser } = useAuth();
-  const { toast } = useToast();
   const hasCalled = useRef(false);
   const [appLink, setAppLink] = useState<string | null>(null);
+  const [authError, setAuthError] = useState<string | null>(null);
 
   useEffect(() => {
     const authTokens = extractAuthTokensFromLocation();
@@ -37,6 +36,12 @@ export default function GoogleCallback() {
 
     const code = searchParams.get("code");
     const state = searchParams.get("state");
+    const providerError = searchParams.get("error");
+
+    if (providerError) {
+      setAuthError([providerError, searchParams.get("error_description")].filter(Boolean).join(" — "));
+      return;
+    }
 
     // Se já existem tokens na URL (redirecionamento direto)
     if (accessToken) {
@@ -70,13 +75,7 @@ export default function GoogleCallback() {
     // Se recebemos um código para trocar no backend
     if (code) {
       if (!state) {
-        console.error("Google Auth callback missing state parameter", { code, state });
-        toast({
-          title: t("au_authentication_error"),
-          description: t("au_missing_state_data"),
-          variant: "destructive",
-        });
-        navigate("/");
+        setAuthError(t("au_missing_state_data"));
         return;
       }
 
@@ -99,28 +98,47 @@ export default function GoogleCallback() {
           navigate("/");
         })
         .catch((err) => {
-          console.error("Google Auth Error:", err);
-          toast({
-            title: t("au_authentication_error"),
-            description: err.response?.data?.message || t("au_google_signin_error"),
-            variant: "destructive",
-          });
-          navigate("/");
+          // Keep the server's user-facing error readable, without logging the
+          // Axios request object (which contains the authorization code/state).
+          const message = err.response?.data?.message;
+          const status = err.response?.status;
+          setAuthError([
+            typeof status === "number" ? `HTTP ${status}` : null,
+            typeof message === "string" && message ? message : t("au_google_signin_error"),
+          ].filter(Boolean).join(" — "));
         });
     } else {
       navigate("/");
     }
-  }, [navigate, refreshUser, setTokens, toast]);
+  }, [navigate, refreshUser, setTokens, t]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center space-y-4">
-        <Loader2 className="w-8 h-8 animate-spin text-primary mx-auto" />
-        <p className="text-sm text-muted-foreground">{t("au_finishing_google_signin")}</p>
+    <div className="flex min-h-screen items-center justify-center bg-background px-4 py-6">
+      <div className="continuum-status-card">
+        {authError ? (
+          <>
+            <h1 className="text-lg font-semibold">{t("au_authentication_error")}</h1>
+            <p role="alert" className="max-w-lg select-text whitespace-pre-wrap break-words text-sm text-muted-foreground">
+              {authError}
+            </p>
+            <button
+              type="button"
+              onClick={() => navigate("/login")}
+              className="inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-5 py-3 text-sm font-medium text-primary-foreground"
+            >
+              {t("common_tryAgain")}
+            </button>
+          </>
+        ) : (
+          <>
+            <Loader2 className="w-8 h-8 animate-spin text-primary mx-auto" />
+            <p className="text-sm text-muted-foreground">{t("au_finishing_google_signin")}</p>
+          </>
+        )}
         {appLink && (
           <a
             href={appLink}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-5 py-3 text-sm font-medium text-primary-foreground"
+            className="inline-flex items-center justify-center min-h-11 rounded-xl bg-primary px-5 py-3 text-sm font-medium text-primary-foreground"
           >
             Abrir Continuum / Open Continuum
           </a>

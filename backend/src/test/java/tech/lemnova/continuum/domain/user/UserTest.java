@@ -8,11 +8,11 @@ import static org.assertj.core.api.Assertions.*;
 class UserTest {
 
     @Test
-    @DisplayName("theme defaults to CLASSIC and user language can be saved")
+    @DisplayName("theme defaults to CHARCOAL and user language can be saved")
     void themeAndLanguagePreferences() {
         User user = User.builder().build();
 
-        assertThat(user.getTheme()).isEqualTo("CLASSIC");
+        assertThat(user.getTheme()).isEqualTo("CHARCOAL");
 
         user.setTheme("CHARCOAL");
         user.setLanguage("pt");
@@ -21,5 +21,8 @@ class UserTest {
 
         user.setTheme("AMOLED");
         assertThat(user.getTheme()).isEqualTo("CLASSIC");
+
+        user.setTheme(null);
+        assertThat(user.getTheme()).isEqualTo("CHARCOAL");
     }
 }

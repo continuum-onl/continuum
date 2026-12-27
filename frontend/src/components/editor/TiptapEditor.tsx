@@ -1,4 +1,4 @@
-import { useEditor, EditorContent, ReactRenderer, type Editor } from "@tiptap/react";
+import { useEditorState, useEditor, EditorContent, ReactRenderer, type Editor } from "@tiptap/react";
 import { BubbleMenu } from "@tiptap/react/menus";
 import { useNavigate } from "react-router-dom";
 import StarterKit from "@tiptap/starter-kit";
@@ -423,6 +423,7 @@ export const TiptapEditor = forwardRef<TiptapEditorHandle, Props>(
     const editorInstanceRef = useRef<Editor | null>(null);
 
     const editor = useEditor({
+      shouldRerenderOnTransaction: false,
       extensions: [
         StarterKit.configure({
           heading: { levels: [1, 2, 3, 4, 5, 6] },
@@ -558,6 +559,15 @@ export const TiptapEditor = forwardRef<TiptapEditorHandle, Props>(
           onChangeRef.current?.(json);
         }, 300);
       },
+    });
+
+    // Keep formatting controls reactive without rendering on every text transaction.
+    useEditorState({
+      editor,
+      selector: ({ editor: current }) => current ? [
+        ...["bold", "italic", "strike", "code", "highlight", "blockquote", "bulletList", "orderedList", "link"].map(mark => current.isActive(mark)),
+        ...[1, 2, 3].map(level => current.isActive("heading", { level })),
+      ] : [],
     });
     editorInstanceRef.current = editor;
     if (editor && initialJsonRef.current === null) {
@@ -704,8 +714,14 @@ export const TiptapEditor = forwardRef<TiptapEditorHandle, Props>(
     useEffect(() => {
       if (!editor) return;
       editor.setEditable(editable);
-      const dom = editor.view?.dom as HTMLElement | undefined;
-      dom?.classList.toggle("is-readonly", !editable);
+      // TipTap exposes a throwing view proxy until EditorContent mounts.
+      const syncReadOnlyClass = () => {
+        if (editor.isDestroyed || !editor.isInitialized) return;
+        editor.view.dom.classList.toggle("is-readonly", !editable);
+      };
+      editor.on("create", syncReadOnlyClass);
+      syncReadOnlyClass();
+      return () => { editor.off("create", syncReadOnlyClass); };
     }, [editor, editable]);
 
     // Checklist toggling (including read-only mode) is handled by the

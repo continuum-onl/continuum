@@ -639,7 +639,7 @@ export default function NoteEditor() {
         <div className="flex-1 flex flex-col min-w-0 overflow-hidden relative">
 
           {/* Top Toolbar */}
-          <header className="relative z-10 flex shrink-0 items-center justify-between border-b border-border/5 bg-background/70 px-4 pb-3 pt-[calc(env(safe-area-inset-top)+0.75rem)] backdrop-blur-md lg:pt-3">
+          <header className="relative z-10 flex shrink-0 items-center justify-between border-b border-border/10 bg-background/90 px-4 pb-3 pt-[calc(env(safe-area-inset-top)+0.75rem)] backdrop-blur-md lg:pt-3">
             <div className="flex items-center gap-2">
               <Button variant="ghost" size="icon" onClick={handleBack} aria-label={t("common_back")} className="text-muted-foreground hover:text-foreground w-8 h-8">
                 <ArrowLeft className="w-4 h-4" />
@@ -686,7 +686,7 @@ export default function NoteEditor() {
           {/* Editor Canvas */}
           <div ref={editorCanvasRef} className="relative z-10 min-h-0 flex-1 touch-pan-y overflow-y-auto overscroll-contain">
             <div
-              className="mx-auto w-full max-w-[750px] px-6 pt-12 lg:px-12"
+              className="mx-auto w-full max-w-[750px] px-4 pt-8 sm:px-6 lg:px-8 lg:pt-12"
               style={{
                 paddingBottom: `calc(${Math.max(7 * 16, keyboardInset + 140)}px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)))`,
               }}
@@ -696,7 +696,7 @@ export default function NoteEditor() {
                 onChange={(e) => handleTitleChange(e.target.value)}
                 readOnly={readOnly}
                 placeholder={t("ed_untitled_note")}
-                className="text-5xl lg:text-6xl font-display font-bold border-0 px-0 focus-visible:ring-0 bg-transparent text-foreground mb-8 h-auto placeholder:text-muted-foreground/30 tracking-tight"
+                className="text-[32px] lg:text-[40px] font-display font-semibold border-0 px-0 focus-visible:ring-0 bg-transparent text-foreground mb-8 h-auto placeholder:text-muted-foreground/30 tracking-tight"
                 style={{ fontSize: `${Math.max(2.2, 3.1 * (noteTitleScale / 100))}rem` }}
               />
 
@@ -743,7 +743,7 @@ export default function NoteEditor() {
         <aside
 
           aria-hidden={!showBacklinks}
-          className={`absolute right-0 top-0 bottom-0 z-30 flex w-full max-w-[20rem] flex-col overflow-hidden border-l border-border/5 bg-background/80 backdrop-blur-2xl transition-transform duration-300 ease-in-out
+          className={`absolute right-0 top-0 bottom-0 z-30 flex w-full max-w-[20rem] flex-col overflow-hidden border-l border-border/5 bg-popover/95 backdrop-blur-2xl transition-transform duration-300 ease-in-out
           ${showBacklinks ? "translate-x-0" : "pointer-events-none translate-x-full"}`}
         >
           
@@ -802,19 +802,19 @@ export default function NoteEditor() {
                 <span>{t("ed_note_metadata")}</span>
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
-                <Card variant="subtle" className="border border-border/5 bg-background/40 p-3 backdrop-blur-xl">
+                <Card variant="subtle" className="border border-border/5 bg-secondary/60 p-3 backdrop-blur-xl">
                   <p className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground">{t("ed_score")}</p>
                   <p className="mt-2 text-sm font-medium text-foreground">{noteScore.toFixed(1)}</p>
                 </Card>
-                <Card variant="subtle" className="border border-border/5 bg-background/40 p-3 backdrop-blur-xl">
+                <Card variant="subtle" className="border border-border/5 bg-secondary/60 p-3 backdrop-blur-xl">
                   <p className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground">{t("ed_mentions")}</p>
                   <p className="mt-2 text-sm font-medium text-foreground">{mentionCounts.total}</p>
                 </Card>
-                <Card variant="subtle" className="border border-border/5 bg-background/40 p-3 backdrop-blur-xl">
+                <Card variant="subtle" className="border border-border/5 bg-secondary/60 p-3 backdrop-blur-xl">
                   <p className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground">{t("ed_entities")}</p>
                   <p className="mt-2 text-sm font-medium text-foreground">{note?.entityIds?.length ?? 0}</p>
                 </Card>
-                <Card variant="subtle" className="border border-border/5 bg-background/40 p-3 backdrop-blur-xl">
+                <Card variant="subtle" className="border border-border/5 bg-secondary/60 p-3 backdrop-blur-xl">
                   <p className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground">{t("ed_characters")}</p>
                   <p className="mt-2 text-sm font-medium text-foreground">{characterCount}</p>
                 </Card>

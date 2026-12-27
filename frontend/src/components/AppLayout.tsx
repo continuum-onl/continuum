@@ -72,7 +72,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
       {/* Hosts workspace dialogs opened from the mobile More menu. */}
       <div className="hidden"><WorkspaceSwitcher listenForCreate /></div>
 
-      <main className="min-w-0 flex-1 overflow-visible bg-background lg:ml-[3.25rem] lg:overflow-auto">
+      <main className={cn("min-w-0 flex-1 overflow-visible bg-background lg:ml-[3.25rem] lg:overflow-auto", !isGraphPage && !isNoteEditor && "continuum-page-enter")}>
         {children}
         {/* Spacer so content isn't hidden behind the floating mobile bottom nav */}
         {!isNoteEditor && !isGraphPage && <div className="h-[calc(5.5rem+var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)))] lg:hidden" />}
@@ -89,22 +89,21 @@ export default function AppLayout({ children }: { children: ReactNode }) {
       {/* Mobile bottom tab bar — floating, rounded */}
       {!isGraphPage && !isNoteEditor && (
         <nav
-          className="fixed inset-x-3 z-40 lg:hidden"
+          aria-label={t("nav_more") + " · Continuum"}
+          className="fixed inset-x-4 z-40 mx-auto max-w-md lg:hidden"
           style={{
             bottom: "calc(var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)) + 0.75rem)",
-            width: "calc(100% - 20%)",
-            left: "10%",
           }}
         >
-          <div className="flex items-center justify-around gap-0.5 rounded-2xl border border-border/10 bg-muted/60 px-1 py-1 shadow-[0_10px_30px_rgba(0,0,0,0.35)] backdrop-blur-[6px] supports-[backdrop-filter]:bg-muted/60">
+          <div className="continuum-tab-bar">
             {mobileTabs.map((it) => (
               <NavLink
                 key={it.to}
                 to={it.to}
                 className={({ isActive }) =>
                   cn(
-                    "flex flex-1 items-center justify-center rounded-xl px-1 py-1.5 transition-all active:scale-95",
-                    isActive ? "bg-foreground/8 text-foreground" : "text-muted-foreground",
+                    "flex min-h-[52px] min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl px-1 py-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 active:bg-accent motion-reduce:transform-none",
+                    isActive ? "bg-accent text-foreground" : "text-muted-foreground",
                   )
                 }
               >
@@ -112,10 +111,10 @@ export default function AppLayout({ children }: { children: ReactNode }) {
                   const IconEl = isActive && it.iconSolid ? it.iconSolid : it.icon;
                   return (
                     <>
-                      <span className="sr-only">{t(it.key)}</span>
                       <span className="grid h-7 w-7 place-items-center rounded-lg">
                         <IconEl className="h-5 w-5" />
                       </span>
+                      <span className="text-[10px] font-medium leading-tight">{t(it.key)}</span>
                     </>
                   );
                 }}
@@ -130,15 +129,16 @@ export default function AppLayout({ children }: { children: ReactNode }) {
               <DropdownMenuTrigger asChild>
                 <button
                   type="button"
-                  className="flex flex-1 items-center justify-center rounded-xl px-1 py-1.5 text-muted-foreground transition-all active:scale-95 data-[state=open]:bg-foreground/8 data-[state=open]:text-foreground"
+                  className="flex min-h-[52px] min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl px-1 py-1 text-muted-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 active:bg-accent data-[state=open]:bg-accent data-[state=open]:text-foreground"
                   aria-label={t("nav_more")}
                 >
                   <span className="grid h-7 w-7 place-items-center rounded-lg">
                     <Menu className="h-5 w-5" />
                   </span>
+                  <span className="text-[10px] font-medium leading-tight">{t("nav_more")}</span>
                 </button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent side="top" align="end" className="relative mb-2 w-56 overflow-hidden rounded-xl bg-muted/60 backdrop-blur-[6px]">
+              <DropdownMenuContent side="top" align="end" className="relative mb-2 w-64 overflow-hidden rounded-2xl bg-popover/95 backdrop-blur-xl">
                 <WorkspaceSubmenu
                   expanded={workspaceMenuExpanded}
                   onExpandedChange={setWorkspaceMenuExpanded}

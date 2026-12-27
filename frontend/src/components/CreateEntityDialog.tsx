@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { isAxiosError } from "axios";
 import SmoothDrawer from "@/components/ui/smooth-drawer";
 import { Input } from "@/components/ui/input";
@@ -37,6 +37,7 @@ export function CreateEntityDialog({ open, onOpenChange, defaultType = "TOPIC", 
   const [title, setTitle] = useState("");
   const [type, setType] = useState(defaultType);
   const [description, setDescription] = useState("");
+  const submittingRef = useRef(false);
   const [submitting, setSubmitting] = useState(false);
   const { toast } = useToast();
   const { t } = useLanguage();
@@ -54,12 +55,13 @@ export function CreateEntityDialog({ open, onOpenChange, defaultType = "TOPIC", 
   const selected = TYPE_OPTIONS.find((t) => t.value === type) ?? TYPE_OPTIONS[0];
 
   const handleSubmit = async () => {
-    if (!title.trim()) return;
+    if (submittingRef.current || !title.trim()) return;
     if (!canCreateEntity) {
       toast({ title: t("ent_plan_limit_reached"), description: t("ent_upgrade_to_create"), variant: "destructive" });
       onOpenChange(false);
       return;
     }
+    submittingRef.current = true;
     setSubmitting(true);
     const optimisticEntity: Entity = {
       id: `optimistic-entity-${Date.now()}`,
@@ -68,8 +70,8 @@ export function CreateEntityDialog({ open, onOpenChange, defaultType = "TOPIC", 
       description: description.trim() || undefined,
       createdAt: new Date().toISOString(),
     };
-    onCreated?.(optimisticEntity);
     try {
+      onCreated?.(optimisticEntity);
       const { data } = await entitiesApi.create(title.trim(), type, description.trim() || undefined);
       applyUsageDelta({ entitiesCount: 1, activitiesCount: type === "ACTIVITY" ? 1 : 0 });
       void refresh();
@@ -85,6 +87,7 @@ export function CreateEntityDialog({ open, onOpenChange, defaultType = "TOPIC", 
         variant: "destructive",
       });
     } finally {
+      submittingRef.current = false;
       setSubmitting(false);
     }
   };

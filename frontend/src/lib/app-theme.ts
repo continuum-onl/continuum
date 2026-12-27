@@ -1,5 +1,6 @@
-export const DEFAULT_APP_THEME = "CLASSIC" as const;
-export const APP_THEMES = ["CLASSIC", "CHARCOAL", "LIGHT"] as const;
+export const DEFAULT_APP_THEME = "CHARCOAL" as const;
+// CLASSIC remains the wire value for Black, compatible with saved server preferences.
+export const APP_THEMES = ["CHARCOAL", "CLASSIC", "LIGHT"] as const;
 
 export type AppTheme = (typeof APP_THEMES)[number];
 
@@ -61,5 +62,6 @@ export function applyAppTheme(theme: AppTheme, enabled = true) {
   root.classList.toggle("light", enabled && theme === "LIGHT");
   root.classList.toggle("dark", enabled && theme !== "LIGHT");
   root.classList.toggle("theme-charcoal", enabled && theme === "CHARCOAL");
+  root.classList.toggle("theme-black", enabled && theme === "CLASSIC");
   root.style.colorScheme = enabled && theme === "LIGHT" ? "light" : "dark";
 }

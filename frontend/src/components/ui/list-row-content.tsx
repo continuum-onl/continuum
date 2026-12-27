@@ -1,6 +1,5 @@
 import { ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { FitText } from "@/components/ui/fit-text";
 
 interface ListRowContentProps {
   icon: ReactNode;
@@ -21,20 +20,15 @@ interface ListRowContentProps {
 export function ListRowContent({ icon, title, meta, metaClassName, trailing, className }: ListRowContentProps) {
   return (
     <div className={cn("flex min-w-0 flex-1 items-center gap-3", className)}>
-      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-accent text-muted-foreground">
+      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-secondary/70 text-muted-foreground">
         {icon}
       </span>
       <div className="min-w-0 flex-1">
-        <FitText
-          as="h3"
-          max={19}
-          min={13}
-          className="font-serif leading-snug text-foreground transition-colors"
-        >
+        <h3 className="line-clamp-2 break-words text-[17px] font-semibold leading-snug text-foreground">
           {title}
-        </FitText>
+        </h3>
         {meta && (
-          <p className={cn("mt-0.5 text-[12px] text-muted-foreground", metaClassName ?? "truncate")}>{meta}</p>
+          <p className={cn("mt-1 text-[13px] text-muted-foreground", metaClassName ?? "truncate")}>{meta}</p>
         )}
       </div>
       {trailing && <div className="flex shrink-0 items-center gap-1">{trailing}</div>}

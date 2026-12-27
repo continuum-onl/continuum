@@ -1,5 +1,5 @@
-import { useMemo, useState } from "react";
-import { BrainGraph3D } from "@/components/graph/BrainGraph3D";
+import { lazy, Suspense, useMemo, useState } from "react";
+const BrainGraph3D = lazy(() => import("@/components/graph/BrainGraph3D").then(module => ({ default: module.BrainGraph3D })));
 import type { BrainLink, BrainNode } from "@/lib/brain-layout";
 
 const MOCK_NODE_COUNT = 34;
@@ -23,6 +23,7 @@ export default function LandingGraphPreview() {
 
   return (
     <div className="absolute inset-0 overflow-hidden bg-[#090d0e]">
+      <Suspense fallback={null}>
       <BrainGraph3D
         nodes={nodes}
         links={links}
@@ -39,6 +40,7 @@ export default function LandingGraphPreview() {
         onOpen={() => undefined}
         onClear={() => setSelectedId(null)}
       />
+      </Suspense>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_28%,rgba(0,0,0,0.65)_100%)]"

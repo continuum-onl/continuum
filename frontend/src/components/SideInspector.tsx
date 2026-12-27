@@ -285,7 +285,7 @@ export const SideInspector = memo(function SideInspector({ isOpen, entity, onClo
                   onPointerDown={event => event.stopPropagation()}
                   onClick={event => { event.stopPropagation(); onClose(); }}
                   aria-label={t("ent_close")}
-                  className="h-8 w-8 shrink-0"
+                  className="continuum-touch-control h-8 w-8 shrink-0"
                 >
                   <X className="h-4 w-4" />
                 </Button>
@@ -319,7 +319,7 @@ export const SideInspector = memo(function SideInspector({ isOpen, entity, onClo
                   whileHover={{ scale: 1.08 }}
                   whileTap={{ scale: 0.96 }}
                   onClick={onClose}
-                  className="grid h-9 w-9 shrink-0 place-items-center rounded-xl text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                  className="continuum-touch-control grid h-9 w-9 shrink-0 place-items-center rounded-xl text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                   aria-label={t("ent_close")}
                 >
                   <X className="h-3.5 w-3.5" />
@@ -342,14 +342,14 @@ export const SideInspector = memo(function SideInspector({ isOpen, entity, onClo
                   className="space-y-3"
                 >
                   {error && (
-                    <div className="rounded-2xl bg-card/40 p-4">
+                    <div className="rounded-2xl bg-card p-4">
                       <p className="text-xs text-muted-foreground">{error}</p>
                     </div>
                   )}
 
                   {isNote ? (
                     <>
-                      <div className="rounded-2xl bg-card/40 p-4">
+                      <div className="rounded-2xl bg-card p-4">
                         <h3 className="mb-3 label-caps text-muted-foreground">{t("ent_summary")}</h3>
                         <div className="space-y-3">
                           <p className="text-xs leading-relaxed text-muted-foreground">{notePreview}</p>
@@ -418,7 +418,7 @@ export const SideInspector = memo(function SideInspector({ isOpen, entity, onClo
                     </>
                   ) : (
                     <>
-                      <div className="rounded-2xl bg-card/40 p-4">
+                      <div className="rounded-2xl bg-card p-4">
                         <h3 className="mb-3 label-caps text-muted-foreground">{t("ent_metadata")}</h3>
                         <div className="space-y-2 text-[10px] font-mono text-muted-foreground">
                           <div className="flex items-center justify-between">
@@ -445,7 +445,7 @@ export const SideInspector = memo(function SideInspector({ isOpen, entity, onClo
                         </div>
                       </div>
 
-                      <div className="rounded-2xl bg-card/40 p-4">
+                      <div className="rounded-2xl bg-card p-4">
                         <h3 className="mb-3 label-caps text-muted-foreground">{t("ent_details")}</h3>
                         <div className="space-y-3">
                           {displayEntity.description ? (
@@ -471,7 +471,7 @@ export const SideInspector = memo(function SideInspector({ isOpen, entity, onClo
                       </div>
 
                       {displayEntity.type === "ACTIVITY" && (
-                        <div className="rounded-2xl bg-card/40 p-4">
+                        <div className="rounded-2xl bg-card p-4">
                           <h3 className="mb-3 label-caps text-muted-foreground">{t("ent_activity_metrics")}</h3>
                           <div className="grid grid-cols-2 gap-3 text-center text-[10px] font-mono">
                             <div>
@@ -487,7 +487,7 @@ export const SideInspector = memo(function SideInspector({ isOpen, entity, onClo
                       )}
 
 
-                      <div className="rounded-2xl bg-card/40 p-4">
+                      <div className="rounded-2xl bg-card p-4">
                         <h3 className="mb-3 label-caps text-muted-foreground">{t("ent_connected_notes")}</h3>
                         <div className="space-y-2">
                           {relatedNotes.length > 0 ? (
@@ -498,7 +498,7 @@ export const SideInspector = memo(function SideInspector({ isOpen, entity, onClo
                                   navigate(`/notes/${note.id}`);
                                   onClose();
                                 }}
-                                className="flex w-full items-start gap-2 rounded-xl border border-border/10 px-2.5 py-2 text-left transition-colors hover:bg-muted"
+                                className="flex w-full items-start gap-2 rounded-xl bg-muted/40 px-2.5 py-2 text-left transition-colors hover:bg-muted"
                               >
                                 <StickyNote className="mt-0.5 h-3 w-3 shrink-0 text-muted-foreground" />
                                 <div className="min-w-0 flex-1">
@@ -513,7 +513,7 @@ export const SideInspector = memo(function SideInspector({ isOpen, entity, onClo
                         </div>
                       </div>
 
-                      <div className="rounded-2xl bg-card/40 p-4">
+                      <div className="rounded-2xl bg-card p-4">
                         <h3 className="mb-3 label-caps text-muted-foreground">{t("ent_related_entities")}</h3>
                         <div className="space-y-2">
                           {relatedEntities.length > 0 ? (
@@ -521,7 +521,7 @@ export const SideInspector = memo(function SideInspector({ isOpen, entity, onClo
                               <button
                                 key={relatedEntity.id}
                                 onClick={() => openInspector(relatedEntity)}
-                                className="flex w-full items-center justify-between rounded-xl border border-border/10 px-2.5 py-2 text-left transition-colors hover:bg-muted"
+                                className="flex w-full items-center justify-between rounded-xl bg-muted/40 px-2.5 py-2 text-left transition-colors hover:bg-muted"
                               >
                                 <div className="min-w-0">
                                   <p className="truncate text-xs text-foreground">{relatedEntity.title}</p>

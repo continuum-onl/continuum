@@ -38,7 +38,7 @@ export default function AuthDialog({ open, onOpenChange, initialTab = "login" }:
           <div className="p-6 sm:p-8 space-y-6">
             {/* Header */}
             <DialogHeader className="space-y-2 text-left">
-              <DialogTitle className="text-2xl sm:text-3xl font-serif tracking-tight">
+              <DialogTitle className="text-2xl sm:text-3xl font-semibold tracking-tight">
                 {activeTab === "register" ? t("au_create_account") : activeTab === "forgot" ? t("au_reset_password") : t("au_welcome_back")}
               </DialogTitle>
               <DialogDescription className="text-sm text-[hsl(var(--popup-muted))]">
@@ -86,7 +86,7 @@ export default function AuthDialog({ open, onOpenChange, initialTab = "login" }:
             {showGoogleAuthOption && <GoogleOnlyForm onSuccess={() => onOpenChange(false)} />}
 
             {/* Footer */}
-            <p className="text-[10px] text-center text-[hsl(var(--popup-muted))] opacity-70 pt-1">
+            <p className="text-[10px] text-center text-[hsl(var(--popup-muted))] opacity-70 border-t border-border/10 pt-4">
               {t("au_terms_agree_prefix")}{" "}
               <a href="/terms" className="underline underline-offset-2 hover:text-foreground">{t("au_terms")}</a>
               {" "}{t("au_and")}{" "}

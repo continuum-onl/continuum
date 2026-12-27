@@ -1,4 +1,5 @@
 import * as React from "react";
+import { AppErrorBoundary, RouteErrorBoundary, OfflineNotice } from "@/components/AppResilience";
 import { PersistQueryClientProvider } from "@tanstack/react-query-persist-client";
 import { useIsRestoring } from "@tanstack/react-query";
 import { createIdbPersister, QUERY_CACHE_BUSTER } from "@/lib/offline/query-persister";
@@ -306,6 +307,7 @@ const App = () => {
   }, []);
 
   return (
+    <AppErrorBoundary>
     <PersistQueryClientProvider
       client={queryClient}
       persistOptions={{
@@ -331,7 +333,8 @@ const App = () => {
                 <UsageProvider>
                   <EntityProvider>
                     <PrefetchPrimaryData />
-                    <AppRoutes />
+                    <OfflineNotice />
+                    <RouteErrorBoundary><AppRoutes /></RouteErrorBoundary>
                     <UpdateDialog />
                   </EntityProvider>
                 </UsageProvider>
@@ -343,6 +346,7 @@ const App = () => {
       <Analytics />
       <SpeedInsights />
     </PersistQueryClientProvider>
+    </AppErrorBoundary>
   );
 };
 

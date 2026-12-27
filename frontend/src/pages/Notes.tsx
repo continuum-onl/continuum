@@ -187,7 +187,7 @@ function NoteRow({ selectMode, selected, onLongPress, onOpen, children }: NoteRo
         }
       }}
       className={cn(
-        "group relative flex w-full cursor-pointer select-none items-start gap-4 py-5 text-left transition-colors hover:bg-foreground/[0.02] focus:outline-none",
+        "continuum-list-row group",
         selected && "bg-foreground/[0.04]"
       )}
     >
@@ -632,7 +632,7 @@ export default function Notes() {
           <Plus className="h-3.5 w-3.5" />
         </Button>
       </div>
-      <div className="divide-y divide-border/10">
+      <div className="continuum-list divide-y divide-border/10">
         <button
           type="button"
           onClick={() => setSelectedType(null)}
@@ -682,7 +682,7 @@ export default function Notes() {
     <div className="space-y-7">
       <div>
         <div className="mb-3 flex items-center justify-between">
-          <p className="text-[10px] uppercase tracking-[0.32em] text-muted-foreground">{t("notes_types")}</p>
+          <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground">{t("notes_types")}</p>
           <Button
             type="button"
             variant="ghost"
@@ -769,21 +769,21 @@ export default function Notes() {
           </div>
         </SmoothDrawer>
 
-        <div className="mx-auto flex max-w-6xl flex-col gap-10 px-6 py-5 lg:flex-row lg:items-start lg:gap-14 lg:px-12 lg:py-10">
+        <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-6 sm:px-6 lg:flex-row lg:items-start lg:gap-10 lg:px-8 lg:py-10">
           {/* ─── Main ────────────────────────────────────────────── */}
-          <motion.main layout="position" transition={{ layout: { type: "spring", stiffness: 280, damping: 30 } }} className="min-w-0 flex-1">
+          <main className="min-w-0 flex-1">
             {/* Header (desktop) */}
-            <header className="mb-8 hidden lg:block">
+            <header className="mb-6">
               <div className="flex items-end justify-between gap-4">
                 <div className="min-w-0">
-                  <p className="text-[10px] uppercase tracking-[0.32em] text-muted-foreground">{viewLabel}</p>
-                  <h1 className="mt-2 font-serif text-5xl tracking-tight text-foreground">{t("notes_title")}</h1>
+                  <p className="continuum-page-eyebrow text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground">{viewLabel}</p>
+                  <h1 className="continuum-page-title mt-1">{t("notes_title")}</h1>
                 </div>
-                <div className="flex flex-wrap items-center justify-end gap-2">
+                <div className="hidden flex-wrap items-center justify-end gap-2 lg:flex">
                   <RevisitCard notes={notes} compact />
                   <Button
                     onClick={handleCreate}
-                    className="h-auto gap-2 rounded-full bg-foreground px-6 py-3 text-[15px] font-medium text-background shadow-[0_10px_30px_rgba(0,0,0,0.45)] transition active:scale-95 hover:bg-foreground disabled:opacity-60"
+                    className="h-11 gap-2 rounded-xl bg-primary px-4 text-[14px] font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 disabled:opacity-60"
                     disabled={creating}
                   >
                     <Plus className="h-4 w-4" /> {creating ? t("notes_creating") : t("notes_new")}
@@ -803,10 +803,10 @@ export default function Notes() {
                       value={search}
                       onChange={(e) => setSearch(e.target.value)}
                       placeholder={t("notes_searchAmong", { n: counts.all }) || `Search among ${counts.all} notes…`}
-                      className="h-12 w-full rounded-2xl bg-accent pl-11 text-[15px] placeholder:italic placeholder:text-muted-foreground"
+                      className="h-11 w-full rounded-xl bg-muted pl-11 text-[16px] placeholder:text-muted-foreground"
                     />
                   </div>
-                  <ListSortMenu className="lg:h-12 lg:w-12 lg:rounded-2xl" value={sortMode} onValueChange={setSortMode} labels={sortLabels(t)} />
+                  <ListSortMenu className="h-11 w-11 rounded-xl lg:h-11 lg:w-11 lg:rounded-xl" value={sortMode} onValueChange={setSortMode} labels={sortLabels(t)} />
                 </div>
               <div
                 data-filter-chips
@@ -978,7 +978,7 @@ export default function Notes() {
                 )}
               </div>
             ) : (
-              <div className="space-y-12">
+              <div className="space-y-8">
                 {grouped.map(([key, items]) => {
                   const collapsed = collapsedMonths.has(key);
                   return (
@@ -987,10 +987,10 @@ export default function Notes() {
                         type="button"
                         variant="ghost"
                         size="sm"
-                        className="group mb-5 flex w-full items-center justify-between border-b border-border/10 pb-2 text-left normal-case"
+                        className="group mb-2 flex w-full items-center justify-between pb-2 text-left normal-case"
                         onClick={() => toggleMonth(key)}
                       >
-                        <span className="flex items-center gap-2 text-[10px] uppercase tracking-[0.32em] text-muted-foreground group-hover:text-muted-foreground">
+                        <span className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground group-hover:text-muted-foreground">
                           {collapsed ? <ChevronRight className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
                           {key === "az" || key === "za"
                             ? t(key === "az" ? "list_sort_az" : "list_sort_za")
@@ -1004,7 +1004,7 @@ export default function Notes() {
                       </Button>
 
                       {!collapsed && (
-                        <ul className="divide-y divide-border/10">
+                        <ul className="continuum-list divide-y divide-border/10">
                           {items.map((note) => {
                             const activeSearch = search.trim();
                             const noteContent = activeSearch
@@ -1048,7 +1048,7 @@ export default function Notes() {
                                     )}
                                   />
 
-                                  <div className="flex w-[76px] shrink-0 items-center justify-end gap-2 pt-1">
+                                  <div className="flex shrink-0 items-center justify-end gap-1 pt-1">
                                     {selectMode ? (
                                       <span
                                         className={cn(
@@ -1060,16 +1060,16 @@ export default function Notes() {
                                       </span>
                                     ) : (
                                       <>
-                                        <span className="flex h-5 w-5 items-center justify-center">
+                                        <span className="continuum-touch-control flex h-8 w-8 shrink-0 items-center justify-center">
                                           <InsightSignalBadge kind="note" id={note.id} className="h-5 w-5" />
                                         </span>
-                                        <span className="flex h-5 w-5 items-center justify-center">
+                                        <span className="continuum-touch-control flex h-8 w-8 shrink-0 items-center justify-center">
                                           <Button
                                             type="button"
                                             variant="ghost"
                                             size="iconSm"
                                             className={cn(
-                                              "h-5 w-5 rounded-full p-0 opacity-70 transition-colors hover:opacity-100",
+                                              "continuum-touch-control h-8 w-8 rounded-lg p-0 opacity-70 transition-colors hover:opacity-100",
                                               note.favorite ? "text-foreground" : "text-foreground"
                                             )}
                                             onClick={(e) => {
@@ -1085,12 +1085,12 @@ export default function Notes() {
                                             )}
                                           </Button>
                                         </span>
-                                        <span className="flex h-5 w-5 items-center justify-center">
+                                        <span className="continuum-touch-control flex h-8 w-8 shrink-0 items-center justify-center">
                                           <Button
                                             type="button"
                                             variant="ghost"
                                             size="iconSm"
-                                            className="h-5 w-5 rounded-full p-0 text-foreground opacity-70 transition hover:opacity-100"
+                                            className="continuum-touch-control h-8 w-8 rounded-lg p-0 text-foreground opacity-70 transition hover:opacity-100"
                                             onClick={(e) => {
                                               e.stopPropagation();
                                               e.preventDefault();
@@ -1114,7 +1114,7 @@ export default function Notes() {
                 })}
               </div>
             )}
-          </motion.main>
+          </main>
           <AnimatePresence initial={false}>
             {desktopSidebarOpen && (
               <motion.aside

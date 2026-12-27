@@ -73,11 +73,11 @@ export function ConfirmDialog({
           </div>
         )}
         <AlertDialogFooter>
-          <AlertDialogCancel className="border-[hsl(var(--popup-border))] bg-transparent text-[hsl(var(--popup-muted))] hover:bg-white/[0.06] hover:text-white">{resolvedCancelText}</AlertDialogCancel>
+          <AlertDialogCancel className="border-[hsl(var(--popup-border))] bg-transparent text-[hsl(var(--popup-muted))] hover:bg-accent hover:text-foreground">{resolvedCancelText}</AlertDialogCancel>
           <AlertDialogAction
             onClick={handleConfirm}
             disabled={confirmationPhrase !== undefined && typedConfirmation !== confirmationPhrase}
-            className={destructive ? "bg-destructive text-destructive-foreground hover:bg-destructive/90" : "bg-white text-black hover:bg-white/90"}
+            className={destructive ? "bg-destructive text-destructive-foreground hover:bg-destructive/90" : "bg-primary text-primary-foreground hover:bg-primary/90"}
           >
             {resolvedConfirmText}
           </AlertDialogAction>

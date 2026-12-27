@@ -30,19 +30,19 @@ export function TrackingListPage({ kind }: { kind: "PROJECT" | "ACTIVITY" }) {
 
   return (
     <AppLayout>
-      <div className="mx-auto flex max-w-6xl flex-col gap-10 px-6 py-5 lg:flex-row lg:items-start lg:gap-14 lg:px-12 lg:py-10">
+      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-6 sm:px-6 lg:flex-row lg:items-start lg:gap-10 lg:px-8 lg:py-10">
         <main className="min-w-0 flex-1">
-          <header className="mb-8 hidden lg:block">
+          <header className="mb-6 border-b border-border/10 pb-5">
             <div className="flex items-end justify-between gap-4">
               <div className="min-w-0">
-                <p className="text-[10px] uppercase tracking-[0.32em] text-muted-foreground">
+                <p className="continuum-page-eyebrow text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
                   {kind === "PROJECT" ? t("tm_project") : t("tm_activity")}
                 </p>
-                <h1 className="mt-2 font-serif text-5xl tracking-tight text-foreground">{t(`${p}_title`)}</h1>
-                <p className="mt-2 text-sm text-muted-foreground">{t(`${p}_subtitle`)}</p>
+                <h1 className="continuum-page-title mt-1">{t(`${p}_title`)}</h1>
+                <p className="hidden mt-2 text-sm text-muted-foreground lg:block">{t(`${p}_subtitle`)}</p>
               </div>
               <Button
-                className="h-auto gap-2 rounded-full bg-foreground px-6 py-3 text-[15px] font-medium text-background shadow-[0_10px_30px_rgba(0,0,0,0.45)] transition active:scale-95 hover:bg-foreground"
+                className="hidden lg:inline-flex h-11 gap-2 rounded-xl bg-primary px-4 text-[14px] font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
                 onClick={() => setCreateOpen(true)}
               >
                 <Plus className="h-4 w-4" />
@@ -59,10 +59,10 @@ export function TrackingListPage({ kind }: { kind: "PROJECT" | "ACTIVITY" }) {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder={t(`${p}_searchAmong`, { n: total })}
-                  className="h-12 w-full rounded-2xl bg-accent pl-11 text-[15px] placeholder:italic placeholder:text-muted-foreground"
+                  className="h-11 w-full rounded-xl bg-muted pl-11 text-[16px] placeholder:text-muted-foreground"
                 />
               </div>
-              <ListSortMenu className="lg:h-12 lg:w-12 lg:rounded-2xl" value={sortMode} onValueChange={setSortMode} labels={sortLabels} />
+              <ListSortMenu className="h-11 w-11 rounded-xl lg:h-11 lg:w-11 lg:rounded-xl" value={sortMode} onValueChange={setSortMode} labels={sortLabels} />
             </div>
             <FilterChips
               value={quick}

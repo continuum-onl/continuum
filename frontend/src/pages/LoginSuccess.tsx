@@ -53,8 +53,8 @@ const LoginSuccess = ({ onDone }: { onDone?: () => void } = {}) => {
 
   if (error) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-background">
-        <div className="text-center space-y-4">
+      <div className="flex min-h-screen items-center justify-center bg-background px-4 py-6">
+        <div className="continuum-status-card">
           <div className="text-foreground/80 text-sm">
             <p>{t("au_error_label")}: {error}</p>
             <p className="text-xs text-muted-foreground mt-2">{t("au_debug_label")}: {debugInfo}</p>
@@ -68,8 +68,8 @@ const LoginSuccess = ({ onDone }: { onDone?: () => void } = {}) => {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-background">
-        <div className="text-center space-y-4">
+      <div className="flex min-h-screen items-center justify-center bg-background px-4 py-6">
+        <div className="continuum-status-card">
           <Loader2 className="w-8 h-8 animate-spin text-primary mx-auto" />
           <p className="text-muted-foreground">{t("au_processing_authentication")}</p>
           <p className="text-xs text-muted-foreground">{debugInfo}</p>

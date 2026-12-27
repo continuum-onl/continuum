@@ -61,20 +61,20 @@ export default function Pricing() {
   ];
 
   return (
-    <div className="min-h-screen bg-background text-foreground px-4 py-16 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-background text-foreground px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
       <div className="mx-auto max-w-3xl">
         <PageBackButton />
 
         <p className="text-[10px] uppercase tracking-[0.32em] text-muted-foreground">{t("bill_pricing_plans")}</p>
-        <h1 className="mt-3 font-serif text-4xl tracking-tight text-foreground sm:text-5xl">
+        <h1 className="continuum-page-title mt-2">
           {t("bill_simple_pricing")}
         </h1>
         <p className="mt-4 max-w-xl text-sm leading-7 text-muted-foreground">
           {t("bill_pricing_subtitle")}
         </p>
 
-        <Card className="mt-12 border-border/10 bg-foreground/[0.02] shadow-none">
-          <div className="grid grid-cols-[1.4fr_1fr_1fr] items-end gap-2 border-b border-border/10 px-6 pb-5 pt-6">
+        <Card className="mt-8 overflow-hidden rounded-2xl border-border/10 bg-card shadow-none">
+          <div className="grid grid-cols-[1.4fr_1fr_1fr] items-end gap-2 border-b border-border/10 px-4 pb-5 pt-6 sm:px-6">
             <div />
             <div className="text-center">
               <p className="text-[10px] uppercase tracking-[0.28em] text-muted-foreground">{t("bill_free")}</p>
@@ -96,7 +96,7 @@ export default function Pricing() {
             </div>
           </div>
 
-          <dl className="divide-y divide-border/10 px-6 py-5">
+          <dl className="divide-y divide-border/10 px-4 py-2 sm:px-6">
             {rows.map((r) => (
               <div key={r.label} className="grid grid-cols-[1.4fr_1fr_1fr] items-center gap-2 py-3.5">
                 <dt className="text-sm text-muted-foreground">{r.label}</dt>
@@ -116,7 +116,7 @@ export default function Pricing() {
             type="button"
             variant="outline"
             onClick={() => navigate("/register")}
-            className="h-11 text-[11px] uppercase tracking-[0.28em] rounded-xl"
+            className="h-11 rounded-xl text-sm font-medium"
           >
             {t("bill_start_for_free")}
           </Button>
@@ -124,7 +124,7 @@ export default function Pricing() {
             type="button"
             variant="white"
             onClick={() => navigate("/settings")}
-            className="h-11 text-[11px] uppercase tracking-[0.28em] rounded-xl"
+            className="h-11 rounded-xl text-sm font-medium"
           >
             {t("bill_upgrade_to_vision")}
           </Button>

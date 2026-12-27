@@ -62,8 +62,8 @@ export default function WallpaperSettings({ value, onChange }: WallpaperSettings
   };
 
   return (
-    <div className="space-y-4 py-5">
-      <div className="flex items-start gap-4">
+    <div className="divide-y divide-border/10 py-2">
+      <div className="flex items-start gap-3 py-4">
         <PhotoIcon className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
         <div className="min-w-0 flex-1">
           <p className="text-xs font-medium text-foreground/80">{t("ed_wallpaper")}</p>
@@ -75,7 +75,7 @@ export default function WallpaperSettings({ value, onChange }: WallpaperSettings
             variant="quiet"
             size="xs"
             onClick={handleRemove}
-            className="shrink-0 normal-case hover:text-destructive"
+            className="continuum-touch-control shrink-0 rounded-xl normal-case hover:text-destructive"
           >
             {t("ed_remove")}
           </Button>
@@ -94,7 +94,7 @@ export default function WallpaperSettings({ value, onChange }: WallpaperSettings
         variant="outline"
         disabled={uploading}
         onClick={() => inputRef.current?.click()}
-        className="ml-8 w-[calc(100%_-_2rem)] gap-2 normal-case sm:w-auto"
+        className="my-4 h-11 w-full gap-2 rounded-xl normal-case"
       >
         {uploading ? (
           <><ArrowPathIcon className="h-3.5 w-3.5 animate-spin" /> {t("ed_uploading")}</>
@@ -103,7 +103,7 @@ export default function WallpaperSettings({ value, onChange }: WallpaperSettings
         )}
       </Button>
 
-      <div className="ml-8 space-y-1.5">
+      <div className="space-y-3 py-4">
         <div className="flex items-center justify-between">
           <Label className="text-[10px] uppercase tracking-wider text-muted-foreground">{t("ed_blur")}</Label>
           <span className="font-mono text-[10px] tabular-nums text-muted-foreground">{value.blur}px</span>
@@ -118,7 +118,7 @@ export default function WallpaperSettings({ value, onChange }: WallpaperSettings
         />
       </div>
 
-      <div className="ml-8 space-y-1.5">
+      <div className="space-y-3 py-4">
         <div className="flex items-center justify-between">
           <Label className="text-[10px] uppercase tracking-wider text-muted-foreground">{t("ed_brightness")}</Label>
           <span className="font-mono text-[10px] tabular-nums text-muted-foreground">{value.brightness}%</span>

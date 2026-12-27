@@ -57,15 +57,15 @@ export default function Trash() {
   };
   return (
     <AppLayout>
-      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-12 lg:py-16">
-        <header className="mb-8 flex items-end justify-between gap-4 border-b border-border/10 pb-4">
+      <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
+        <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div className="min-w-0">
-            <p className="text-[10px] uppercase tracking-[0.32em] text-muted-foreground">{s.eyebrow}</p>
-            <h1 className="mt-2 font-serif text-4xl tracking-tight text-foreground sm:text-5xl">{s.title}</h1>
-            <p className="mt-2 text-sm text-muted-foreground">{s.sub}</p>
+            <p className="continuum-page-eyebrow text-[10px] uppercase tracking-[0.32em] text-muted-foreground">{s.eyebrow}</p>
+            <h1 className="continuum-page-title mt-1">{s.title}</h1>
+            <p className="hidden mt-2 text-sm text-muted-foreground lg:block">{s.sub}</p>
           </div>
           {!!items.length && (
-            <Button variant="outline" size="sm" onClick={() => setEmptyOpen(true)} className="shrink-0 rounded-xl border-border/10 bg-foreground/[0.03] text-foreground/80 hover:bg-foreground/[0.03] hover:text-red-300">
+            <Button variant="outline" size="sm" onClick={() => setEmptyOpen(true)} className="shrink-0 rounded-xl border-border/10 bg-foreground/[0.03] text-foreground/80 hover:bg-foreground/[0.03] hover:text-destructive">
               <TrashIcon className="mr-2 h-4 w-4" />{s.emptyTrash}
             </Button>
           )}
@@ -78,7 +78,7 @@ export default function Trash() {
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder={s.search}
-              className="h-12 w-full rounded-2xl bg-accent pl-11 text-[15px] placeholder:italic placeholder:text-muted-foreground"
+              className="h-11 w-full rounded-xl bg-muted pl-11 text-[16px] placeholder:text-muted-foreground"
             />
           </div>
           <FilterChips
@@ -100,7 +100,7 @@ export default function Trash() {
             {items.length === 0 ? s.empty : s.noResults}
           </p>
         ) : (
-          <ul className="divide-y divide-border/10">
+          <ul className="continuum-list divide-y divide-border/10">
             {filteredItems.map((item) => {
               const category = categoryOf(item.kind);
               const ItemIcon = category === "notes" ? DocumentTextIcon : category === "entities" ? TagIcon : PaperClipIcon;
@@ -110,16 +110,16 @@ export default function Trash() {
                 <li key={item.id} className="group flex flex-wrap items-center gap-x-3 gap-y-3 py-4 transition-colors hover:bg-foreground/[0.03] sm:gap-x-4">
                   <ItemIcon className="h-4 w-4 shrink-0 text-muted-foreground" />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate font-serif text-sm text-foreground/80 transition-colors group-hover:text-white">{item.title || "—"}</p>
+                    <p className="truncate text-sm font-medium text-foreground transition-colors">{item.title || "—"}</p>
                     <p className="mt-0.5 text-[10px] font-mono text-muted-foreground">
                       {kindLabel}{item.subtype ? ` · ${item.subtype}` : ""} · {s.left.replace("{n}", String(days))}
                     </p>
                   </div>
                   <div className="flex w-full shrink-0 items-center justify-end gap-1 sm:w-auto">
-                    <Button size="sm" variant="ghost" className="h-8 rounded-xl text-foreground/80 hover:bg-foreground/[0.04] hover:text-white" onClick={() => act(() => trashApi.restore(item.id), s.ok)}>
+                    <Button size="sm" variant="ghost" className="continuum-touch-control h-9 rounded-xl text-foreground/80 hover:bg-foreground/[0.04] hover:text-foreground" onClick={() => act(() => trashApi.restore(item.id), s.ok)}>
                       <ArrowUturnLeftIcon className="mr-1.5 h-3.5 w-3.5" />{s.restore}
                     </Button>
-                    <Button size="sm" variant="ghost" className="h-8 rounded-xl text-muted-foreground hover:bg-foreground/[0.04] hover:text-red-300" onClick={() => act(() => trashApi.purge(item.id))}>
+                    <Button size="sm" variant="ghost" className="continuum-touch-control h-9 rounded-xl text-muted-foreground hover:bg-foreground/[0.04] hover:text-destructive" onClick={() => act(() => trashApi.purge(item.id))}>
                       <TrashIcon className="mr-1.5 h-3.5 w-3.5" />{s.del}
                     </Button>
                   </div>

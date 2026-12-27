@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { EMAIL_AUTH_ENABLED as DEV_MODE } from "@/lib/dev-mode";
 import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
@@ -17,9 +17,11 @@ export default function Login() {
   const navigate = useNavigate();
   const { toast } = useToast();
 
+  const submittingRef = useRef(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const googleSubmittingRef = useRef(false);
   const [googleLoading, setGoogleLoading] = useState(false);
 
   // Production behaviour: redirect straight to Google.
@@ -31,8 +33,8 @@ export default function Login() {
 
   if (!DEV_MODE) {
     return (
-      <div className="min-h-screen bg-background text-foreground flex items-center justify-center">
-        <div className="flex flex-col items-center gap-4">
+      <div className="min-h-screen bg-background text-foreground flex items-center justify-center px-4 py-6">
+        <div className="continuum-status-card flex flex-col items-center">
           <Loader2 className="h-8 w-8 animate-spin" />
           <p className="text-sm text-muted-foreground">{t("au_redirecting_google")}</p>
         </div>
@@ -42,6 +44,8 @@ export default function Login() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submittingRef.current) return;
+    submittingRef.current = true;
     setLoading(true);
     try {
       await login(email, password);
@@ -53,15 +57,19 @@ export default function Login() {
         variant: "destructive",
       });
     } finally {
+      submittingRef.current = false;
       setLoading(false);
     }
   };
 
   const handleGoogleLogin = async () => {
+    if (googleSubmittingRef.current) return;
+    googleSubmittingRef.current = true;
     setGoogleLoading(true);
     try {
       await loginWithGoogle();
     } catch {
+      googleSubmittingRef.current = false;
       setGoogleLoading(false);
       toast({ title: t("au_error_starting_google"), variant: "destructive" });
     }
@@ -89,7 +97,7 @@ export default function Login() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="mt-1 w-full bg-transparent border-b border-border/15 focus:border-border/60 outline-none py-2 text-sm"
+            className="mt-1 h-11 w-full rounded-xl border border-border/10 bg-muted/40 px-3 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring"
             placeholder="you@continuum.dev"
           />
         </div>
@@ -100,14 +108,14 @@ export default function Login() {
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="mt-1 w-full bg-transparent border-b border-border/15 focus:border-border/60 outline-none py-2 text-sm"
+            className="mt-1 h-11 w-full rounded-xl border border-border/10 bg-muted/40 px-3 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring"
             placeholder="••••••••"
           />
         </div>
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-foreground text-background text-sm font-medium py-2.5 rounded-sm hover:bg-foreground/90 transition disabled:opacity-50 flex items-center justify-center gap-2"
+          className="h-11 w-full bg-foreground text-background text-sm font-medium rounded-xl hover:bg-foreground/90 transition disabled:opacity-50 flex items-center justify-center gap-2"
         >
           {loading && <Loader2 className="h-4 w-4 animate-spin" />}
           {t("au_sign_in")}
@@ -123,7 +131,7 @@ export default function Login() {
       <button
         onClick={handleGoogleLogin}
         disabled={googleLoading}
-        className="w-full border border-border/15 hover:border-border/40 text-sm py-2.5 rounded-sm transition flex items-center justify-center gap-2"
+        className="h-11 w-full border border-border/10 hover:border-border/40 text-sm rounded-xl transition flex items-center justify-center gap-2"
       >
         {googleLoading && <Loader2 className="h-4 w-4 animate-spin" />}
         {t("au_continue_with_google")}

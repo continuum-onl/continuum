@@ -114,7 +114,7 @@ export function ProjectDayTimeEntries({ entityId, date, onOpenChange }: ProjectD
             {entries.length === 0 ? (
               <p className="py-1 text-sm text-muted-foreground">{t("tm_no_entries_yet")}</p>
             ) : (
-              <ul className="divide-y divide-border/10">
+              <ul className="continuum-list divide-y divide-border/10">
                 {entries.map((entry) => {
                   const minutes = editMinutes[entry.id] ?? String(entry.durationSeconds / 60);
                   const saving = busyOperation?.entryId === entry.id && busyOperation.action === "save";

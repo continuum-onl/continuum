@@ -1,4 +1,4 @@
-import { useEffect, useRef, useCallback, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useCallback, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import AppLayout from "@/components/AppLayout";
 import { graphApi, entitiesApi } from "@/lib/api";
@@ -24,7 +24,8 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { useTheme } from "@/contexts/ThemeContext";
 import { queryClient } from "@/lib/query-client";
 import { qk, STALE } from "@/lib/queries";
-import { BrainGraph3D, type BrainGraphHandle } from "@/components/graph/BrainGraph3D";
+import type { BrainGraphHandle } from "@/components/graph/BrainGraph3D";
+const BrainGraph3D = lazy(() => import("@/components/graph/BrainGraph3D").then(module => ({ default: module.BrainGraph3D })));
 import { normalizeBrainLinks, type BrainNode, type BrainLink } from "@/lib/brain-layout";
 
 interface GraphNode {
@@ -743,8 +744,20 @@ export default function KnowledgeGraph() {
 
   useEffect(() => {
     if (loading || empty || show3D) return;
-    animFrameRef.current = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(animFrameRef.current);
+    let intersecting = true;
+    const update = () => {
+      cancelAnimationFrame(animFrameRef.current);
+      if (intersecting && !document.hidden) animFrameRef.current = requestAnimationFrame(tick);
+    };
+    const observer = new IntersectionObserver(([entry]) => { intersecting = entry.isIntersecting; update(); });
+    if (containerRef.current) observer.observe(containerRef.current);
+    document.addEventListener("visibilitychange", update);
+    update();
+    return () => {
+      cancelAnimationFrame(animFrameRef.current);
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", update);
+    };
   }, [loading, empty, tick, show3D]);
 
   useEffect(() => {
@@ -1038,13 +1051,13 @@ export default function KnowledgeGraph() {
       <div className="flex h-dvh flex-col overflow-hidden">
         <div className="relative flex min-h-0 flex-1 flex-col">
           {!empty && (
-            <div className="absolute right-4 top-4 z-30 flex flex-col items-center gap-1 rounded-2xl border border-border/10 bg-card/70 p-1.5 backdrop-blur-md">
+            <div className="absolute right-4 top-4 z-30 flex flex-col items-center gap-1 rounded-2xl bg-card/70 p-1.5 backdrop-blur-md">
               <Button
                 type="button"
                 variant="canvasIcon"
                 size="icon"
                 onClick={() => navigate(-1)}
-                className="border-0 bg-transparent hover:bg-muted"
+                className="continuum-touch-control rounded-xl border-0 bg-transparent hover:bg-muted"
                 aria-label={t("gr_back")}
               >
                 <ArrowLeft className="h-4 w-4" />
@@ -1057,7 +1070,7 @@ export default function KnowledgeGraph() {
                 variant="canvasIcon"
                 size="icon"
                 onClick={() => handleZoom(1)}
-                className="border-0 bg-transparent hover:bg-muted"
+                className="continuum-touch-control rounded-xl border-0 bg-transparent hover:bg-muted"
                 aria-label={t("gr_zoom_in")}
               >
                 <ZoomIn className="h-4 w-4" />
@@ -1067,7 +1080,7 @@ export default function KnowledgeGraph() {
                 variant="canvasIcon"
                 size="icon"
                 onClick={() => handleZoom(-1)}
-                className="border-0 bg-transparent hover:bg-muted"
+                className="continuum-touch-control rounded-xl border-0 bg-transparent hover:bg-muted"
                 aria-label={t("gr_zoom_out")}
               >
                 <ZoomOut className="h-4 w-4" />
@@ -1088,7 +1101,7 @@ export default function KnowledgeGraph() {
                 variant="canvasIcon"
                 size="icon"
                 onClick={() => setShow3D(value => !value)}
-                className="h-9 w-9 border-0 bg-transparent text-xs font-semibold hover:bg-muted"
+                className="continuum-touch-control h-9 w-9 rounded-xl border-0 bg-transparent text-xs font-semibold hover:bg-muted"
                 aria-label={show3D ? t("gr_view_2d") : t("gr_view_3d")}
                 title={show3D ? t("gr_view_2d") : t("gr_view_3d")}
               >
@@ -1107,7 +1120,7 @@ export default function KnowledgeGraph() {
                 variant="canvasIcon"
                 size="icon"
                 onClick={() => setOptionsOpen(true)}
-                className="border-0 bg-transparent hover:bg-muted"
+                className="continuum-touch-control rounded-xl border-0 bg-transparent hover:bg-muted"
                 aria-label={t("gr_open_options")}
               >
                 <Settings className="h-4 w-4" />
@@ -1122,7 +1135,7 @@ export default function KnowledgeGraph() {
             >
               <Card
                 onClick={(e) => e.stopPropagation()}
-                className="flex h-full w-full flex-col overflow-y-auto rounded-none border-0 border-l border-border/10 bg-background/95 p-5 shadow-2xl shadow-black/40 animate-in slide-in-from-right duration-200 sm:w-96 sm:rounded-l-3xl"
+                className="flex h-full w-full flex-col overflow-y-auto rounded-none border-0 border-l border-border/10 bg-background/95 p-5 shadow-2xl shadow-black/40 animate-in slide-in-from-right duration-200 sm:w-96 sm:rounded-l-2xl"
               >
                 <div className="flex items-center justify-between gap-3">
                   <div>
@@ -1134,7 +1147,7 @@ export default function KnowledgeGraph() {
                     variant="canvasIcon"
                     size="icon"
                     onClick={() => setOptionsOpen(false)}
-                    className="h-9 w-9 border-0 bg-muted/60 hover:bg-muted"
+                    className="continuum-touch-control h-9 w-9 rounded-xl border-0 bg-muted/60 hover:bg-muted"
                     aria-label={t("gr_close_options")}
                   >
                     <X className="h-4 w-4" />
@@ -1150,12 +1163,12 @@ export default function KnowledgeGraph() {
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
                         placeholder={t("gr_search_nodes_placeholder")}
-                        className="pl-10"
+                        className="h-11 rounded-xl bg-muted pl-10"
                       />
                     </div>
                   </div>
 
-                  <Card variant="subtle" className="rounded-3xl border-border/10 bg-card p-3">
+                  <Card variant="subtle" className="rounded-2xl border-border/10 bg-card p-3">
                     <p className="text-[11px] uppercase tracking-[0.24em] text-muted-foreground">{t("gr_type_filters")}</p>
                     <div className="mt-2 flex flex-wrap gap-2">
                       <Badge
@@ -1181,7 +1194,7 @@ export default function KnowledgeGraph() {
                       })}
                     </div>
                   </Card>
-                  <Card variant="subtle" className="rounded-3xl border-border/10 bg-card p-3">
+                  <Card variant="subtle" className="rounded-2xl border-border/10 bg-card p-3">
                     <p className="text-[11px] uppercase tracking-[0.24em] text-muted-foreground">{t("gr_time_range")}</p>
                     <div className="mt-2 flex flex-wrap gap-2">
                       {(["all", "7d", "30d"] as const).map(tf => (
@@ -1197,7 +1210,7 @@ export default function KnowledgeGraph() {
                     </div>
                   </Card>
 
-                  <Card variant="subtle" className="rounded-3xl border-border/10 bg-card p-1">
+                  <Card variant="subtle" className="rounded-2xl border-border/10 bg-card p-1">
                     <p className="px-2 pt-2 text-[11px] uppercase tracking-[0.24em] text-muted-foreground">{t("gr_display_options")}</p>
                     <div className="mt-1 divide-y divide-border/10 px-1 pb-1">
                       <OptionSwitch
@@ -1305,6 +1318,7 @@ export default function KnowledgeGraph() {
             )}
             {!empty && show3D && (
               <div className="absolute inset-0">
+                <Suspense fallback={<div role="status" className="flex h-full items-center justify-center"><Loader2 className="h-6 w-6 animate-spin" aria-label={t("common_loading")} /></div>}>
                 <BrainGraph3D
                   ref={brainGraphRef}
                   nodes={brainNodes}
@@ -1326,11 +1340,12 @@ export default function KnowledgeGraph() {
                     closeInspector();
                   }}
                 />
+                </Suspense>
               </div>
             )}
 
             {legendOpen && (
-              <Card className="absolute left-4 top-4 z-20 rounded-3xl border border-border/10 bg-card/85 p-4 text-sm text-foreground backdrop-blur-md shadow-lg shadow-black/30">
+              <Card className="absolute left-4 top-4 z-20 rounded-2xl bg-card/85 p-4 text-sm text-foreground backdrop-blur-md shadow-lg shadow-black/30">
                 <p className="mb-3 text-xs uppercase tracking-[0.24em] text-muted-foreground">{t("gr_legend")}</p>
                 <div className="grid gap-2">
                   {availableTypes.map(({ label, color, type }) => (

@@ -60,7 +60,7 @@ public class User {
     private PlanType plan = PlanType.FREE;
 
     @Builder.Default
-    private String theme = "CLASSIC";
+    private String theme = "CHARCOAL";
 
     private String language;
 
@@ -149,7 +149,8 @@ public class User {
     }
 
     public String getTheme() {
-        if (theme == null || "AMOLED".equals(theme)) return "CLASSIC";
+        if (theme == null) return "CHARCOAL";
+        if ("AMOLED".equals(theme)) return "CLASSIC";
         return theme;
     }
 

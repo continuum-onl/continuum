@@ -18,6 +18,7 @@ import * as landing from "./landing";
 import * as score from "./score";
 import * as about from "./about";
 import * as updater from "./updater";
+import * as resilience from "./resilience";
 import * as shortcuts from "./shortcuts";
 
 const modules: Module[] = [
@@ -37,6 +38,7 @@ const modules: Module[] = [
   about.dict,
   updater.dict,
   shortcuts.dict,
+  resilience.dict,
 ];
 
 

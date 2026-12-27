@@ -100,10 +100,10 @@ function SidebarLink({
       end={item.end}
       title={collapsed ? label : undefined}
       className={cn(
-        "flex h-9 w-full flex-row items-center rounded-md px-2 transition-colors",
+        "flex h-10 w-full flex-row items-center rounded-xl px-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
         active
-          ? "text-sidebar-accent-foreground"
-          : "text-sidebar-foreground/70 hover:text-sidebar-foreground",
+          ? "bg-sidebar-accent text-sidebar-accent-foreground"
+          : "text-sidebar-foreground hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground",
       )}
     >
       <Icon className="h-4 w-4 shrink-0" />

@@ -32,11 +32,12 @@ export function FilterChips({ options, value, onChange, className }: FilterChips
             key={opt.value}
             type="button"
             onClick={() => onChange(opt.value)}
+            aria-pressed={active}
             className={cn(
-              "inline-flex h-9 shrink-0 items-center whitespace-nowrap rounded-full px-4 text-[13px] transition-colors",
+              "continuum-touch-control inline-flex h-9 shrink-0 items-center whitespace-nowrap rounded-full px-4 text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
               active
-                ? "bg-accent text-primary ring-1 ring-primary/60"
-                : "bg-accent/60 text-muted-foreground",
+                ? "bg-secondary text-foreground ring-1 ring-border/15"
+                : "bg-muted/60 text-muted-foreground hover:bg-accent",
             )}
           >
             {opt.label}

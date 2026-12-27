@@ -74,7 +74,7 @@ function ItemActions({
     <div className={className}>
       <Button
         type="button" size="icon" variant="ghost"
-        className="h-7 w-7 rounded-xl text-muted-foreground hover:text-white hover:bg-foreground/[0.04]"
+        className="continuum-touch-control h-8 w-8 rounded-lg text-muted-foreground hover:text-foreground hover:bg-foreground/[0.04]"
         onClick={(e) => { e.stopPropagation(); onRename(file); }}
         aria-label="Rename file"
       >
@@ -82,7 +82,7 @@ function ItemActions({
       </Button>
       <Button
         type="button" size="icon" variant="ghost"
-        className="h-7 w-7 rounded-xl text-muted-foreground hover:text-red-400 hover:bg-foreground/[0.04]"
+        className="continuum-touch-control h-8 w-8 rounded-lg text-muted-foreground hover:text-red-400 hover:bg-foreground/[0.04]"
         onClick={(e) => { e.stopPropagation(); onDelete(file); }}
         aria-label="Delete file"
       >
@@ -98,7 +98,7 @@ function ImageThumb({ file, name, onDelete, onRename, onOpen }: {
   const { url, error } = useBlobUrl(file.id);
   const { t, language } = useLanguage();
   return (
-    <Card variant="subtle" className="group relative cursor-zoom-in overflow-hidden border-border/10 bg-background/80 aspect-square p-0 transition-colors hover:border-border/10" onClick={() => onOpen(file)}>
+    <Card variant="subtle" className="group relative cursor-zoom-in overflow-hidden border-border/10 aspect-square p-0 transition-colors hover:border-border/10" onClick={() => onOpen(file)}>
       {error ? (
         <div className="flex items-center justify-center h-full text-[11px] text-red-400/70 font-mono">{t("gr_vault_error_generic")}</div>
       ) : url ? (
@@ -128,10 +128,10 @@ function AudioPlayer({ file, name, onDelete, onRename }: {
   const { url, error } = useBlobUrl(file.id);
   const { t } = useLanguage();
   return (
-    <Card variant="subtle" className="group relative flex flex-col justify-between border-border/10 bg-background/80 p-4 transition-colors hover:border-border/10">
+    <Card variant="subtle" className="group relative flex flex-col justify-between border-border/10 p-4 transition-colors hover:border-border/10">
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-serif text-foreground/80 truncate group-hover:text-white transition-colors">{name}</p>
+          <p className="text-sm font-medium text-foreground truncate group-hover:text-foreground transition-colors">{name}</p>
           <p className="text-[10px] font-mono text-muted-foreground mt-0.5">{formatSize(file.size)}</p>
         </div>
         <ItemActions file={file} onDelete={onDelete} onRename={onRename} className="flex shrink-0 items-center" />
@@ -157,7 +157,7 @@ function PdfCard({ file, name, onDelete, onRename, onOpen }: {
   const { url, error } = useBlobUrl(file.id);
   const { t } = useLanguage();
   return (
-    <Card variant="subtle" className="border-border/10 bg-background/80 overflow-hidden flex flex-col p-0 transition-colors hover:border-border/10 group">
+    <Card variant="subtle" className="border-border/10 overflow-hidden flex flex-col p-0 transition-colors hover:border-border/10 group">
       <button type="button" onClick={() => onOpen(file)} className="aspect-[4/3] bg-black/40 relative overflow-hidden border-b border-border/10 flex items-center justify-center">
         {error ? (
           <div className="text-[11px] font-mono text-red-400/60">{t("gr_vault_error_generic")}</div>
@@ -172,11 +172,11 @@ function PdfCard({ file, name, onDelete, onRename, onOpen }: {
       </button>
       <div className="p-3 flex items-center justify-between gap-2">
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-serif text-foreground/80 truncate group-hover:text-white">{name}</p>
+          <p className="text-sm font-medium text-foreground truncate group-hover:text-foreground">{name}</p>
           <p className="text-[10px] font-mono text-muted-foreground mt-0.5">{formatSize(file.size)}</p>
         </div>
         <div className="flex items-center shrink-0">
-          <Button type="button" size="icon" variant="ghost" className="h-7 w-7 rounded-xl text-muted-foreground hover:text-white hover:bg-foreground/[0.04]" onClick={() => onOpen(file)}>
+          <Button type="button" size="icon" variant="ghost" className="continuum-touch-control h-8 w-8 rounded-lg text-muted-foreground hover:text-foreground hover:bg-foreground/[0.04]" onClick={() => onOpen(file)}>
             <ExternalLink className="h-3.5 w-3.5" />
           </Button>
           <ItemActions file={file} onDelete={onDelete} onRename={onRename} className="flex items-center" />
@@ -191,11 +191,11 @@ function OtherFileRow({ file, name, onDelete, onRename }: {
 }) {
   const { language } = useLanguage();
   return (
-    <div className="group relative flex items-center justify-between py-4 border-b border-border/10 hover:bg-foreground/[0.03] transition-colors">
+    <div className="group relative flex items-center justify-between gap-3 py-4 hover:bg-accent/50 transition-colors">
       <div className="flex items-center gap-3 min-w-0">
         <FileGeneric className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
         <div className="min-w-0">
-          <p className="text-sm font-serif text-foreground/80 truncate group-hover:text-white transition-colors">{name}</p>
+          <p className="text-sm font-medium text-foreground truncate group-hover:text-foreground transition-colors">{name}</p>
           <p className="text-[10px] font-mono text-muted-foreground mt-0.5">
             {formatSize(file.size)} &middot; {formatLocalizedDate(file.createdAt, language, { month: "short", day: "numeric", year: "numeric" })}
           </p>
@@ -326,27 +326,26 @@ export default function Vault() {
 
   return (
     <AppLayout>
-      <div className="mx-auto max-w-6xl px-6 py-5 lg:px-12 lg:py-10">
+      <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
         <main className="min-w-0 flex-1">
           
-          {/* Cabeçalho (desktop) — no mobile o título vem do AppLayout */}
-          <header className="mb-8 hidden lg:block">
+          <header className="mb-8">
             <div className="min-w-0">
-              <p className="text-[10px] uppercase tracking-[0.32em] text-muted-foreground">
+              <p className="continuum-page-eyebrow text-[10px] uppercase tracking-[0.32em] text-muted-foreground">
                 {t("gr_vault_title")}
               </p>
-              <h1 className="mt-2 font-serif text-5xl tracking-tight text-foreground">
+              <h1 className="continuum-page-title mt-1">
                 {t("vault_title")}
               </h1>
             </div>
-            <p className="mt-3 text-sm text-muted-foreground">
+            <p className="hidden mt-3 text-sm text-muted-foreground lg:block">
               {t("gr_vault_subtitle")}
             </p>
           </header>
 
 
           {/* Indicador de Espaço Sutil (Removido o bloco chamativo) */}
-          <div className="mb-6 border-b border-border/10 pb-5 pt-2">
+          <div className="mb-6 rounded-2xl bg-card p-5">
             <div className="flex items-center justify-between text-[11px] font-mono text-muted-foreground mb-2">
               <div className="flex items-center gap-1.5">
                 <HardDrive className="w-3 h-3 text-muted-foreground" />
@@ -356,7 +355,7 @@ export default function Vault() {
                 {isUnlimited(vaultMaxMB) ? `${vaultUsedMB.toFixed(1)} MB` : `${vaultUsedMB.toFixed(1)} / ${vaultMaxMB} MB`}
               </span>
             </div>
-            <Progress value={isUnlimited(vaultMaxMB) ? 0 : vaultPct} className="h-[2px] bg-muted text-foreground" />
+            <Progress value={isUnlimited(vaultMaxMB) ? 0 : vaultPct} className="h-1.5 bg-muted text-foreground" />
           </div>
 
           {loading ? (
@@ -382,7 +381,7 @@ export default function Vault() {
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder={t("vault_searchAmong", { n: files.length })}
-                    className="h-12 w-full rounded-2xl bg-accent pl-11 text-[15px] placeholder:italic placeholder:text-muted-foreground"
+                    className="h-11 w-full rounded-xl bg-muted pl-11 text-[16px] placeholder:text-muted-foreground"
                   />
                 </div>
                 <FilterChips
@@ -413,7 +412,7 @@ export default function Vault() {
                 grouped.audio.length === 0 ? (
                   <p className="py-12 font-serif text-sm italic text-muted-foreground">{t("gr_vault_no_audio")}</p>
                 ) : (
-                  <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="continuum-list divide-y divide-border/10 [&>div]:rounded-none [&>div]:border-0 [&>div]:bg-transparent [&>div]:px-0 [&>div]:shadow-none">
                     {grouped.audio.map((f) => (
                       <AudioPlayer key={f.id} file={f} name={nameOf(f)} onDelete={setPendingDelete} onRename={openRename} />
                     ))}
@@ -437,7 +436,7 @@ export default function Vault() {
                 grouped.other.length === 0 ? (
                   <p className="py-12 font-serif text-sm italic text-muted-foreground">{t("gr_vault_no_other")}</p>
                 ) : (
-                  <div className="divide-y divide-border">
+                  <div className="continuum-list divide-y divide-border/10">
                     {grouped.other.map((f) => (
                       <OtherFileRow key={f.id} file={f} name={nameOf(f)} onDelete={setPendingDelete} onRename={openRename} />
                     ))}
@@ -476,7 +475,7 @@ export default function Vault() {
         >
           <div className="flex items-center justify-between px-6 py-4 border-b border-border/10 bg-black/40 backdrop-blur-xl text-white">
             <p className="font-serif text-sm truncate max-w-xl">{pdfPreview?.fileName}</p>
-            <Button size="sm" variant="ghost" onClick={() => setPdfPreview(null)} className="text-muted-foreground hover:text-white rounded-xl hover:bg-foreground/[0.04] text-xs">{t("gr_vault_close")}</Button>
+            <Button size="sm" variant="ghost" onClick={() => setPdfPreview(null)} className="text-muted-foreground hover:text-foreground rounded-xl hover:bg-foreground/[0.04] text-xs">{t("gr_vault_close")}</Button>
           </div>
           <div className="flex-1 p-6">
             {pdfPreviewBlob.url ? (
@@ -500,7 +499,7 @@ export default function Vault() {
         >
           <div className="flex items-center justify-between border-b border-border/10 bg-black/40 px-6 py-4 text-white backdrop-blur-xl">
             <p className="max-w-xl truncate font-serif text-sm">{mediaPreview ? nameOf(mediaPreview) : ""}</p>
-            <Button size="sm" variant="ghost" onClick={() => setMediaPreview(null)} className="rounded-xl text-xs text-muted-foreground hover:bg-foreground/[0.04] hover:text-white">
+            <Button size="sm" variant="ghost" onClick={() => setMediaPreview(null)} className="rounded-xl text-xs text-muted-foreground hover:bg-foreground/[0.04] hover:text-foreground">
               {t("gr_vault_close")}
             </Button>
           </div>

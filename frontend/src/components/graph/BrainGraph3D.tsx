@@ -1,4 +1,5 @@
 import { Component, useEffect, useImperativeHandle, useMemo, useRef, useState, forwardRef, type ReactNode } from 'react';
+import { useRenderVisibility } from "@/hooks/useRenderVisibility";
 import { Canvas, useFrame, useThree, type ThreeEvent } from '@react-three/fiber';
 import { Html, OrbitControls } from '@react-three/drei';
 import { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
@@ -211,6 +212,7 @@ class SceneBoundary extends Component<{ children: ReactNode; fallback: ReactNode
 }
 
 export const BrainGraph3D = forwardRef<BrainGraphHandle, Props>(function BrainGraph3D(props, ref) {
+  const { ref: surfaceRef, visible } = useRenderVisibility();
   const [palette, setPalette] = useState<Palette | null>(null);
   const positions = useMemo(() => layoutBrainNodes(props.nodes, props.links), [props.nodes, props.links]);
   useEffect(() => {
@@ -222,9 +224,8 @@ export const BrainGraph3D = forwardRef<BrainGraphHandle, Props>(function BrainGr
     });
   }, [props.backgroundColor, props.theme]);
   const fallback = <div className="absolute inset-0 flex items-center justify-center p-8 text-center text-sm text-muted-foreground">{props.unavailableText}</div>;
-  if (!palette) return null;
-  return <SceneBoundary fallback={fallback}>
-    <Canvas className="touch-none" frameloop="demand" dpr={[1, 2]}
+  return <div ref={surfaceRef} className="absolute inset-0">{palette && <SceneBoundary fallback={fallback}>
+    <Canvas className="touch-none" frameloop={visible ? "demand" : "never"} dpr={[1, 2]}
       camera={{ position: [10, 2, 7], fov: 45, near: 0.015, far: 120 }}
       gl={{ antialias: true, alpha: false, powerPreference: 'high-performance' }}
       fallback={fallback} onPointerMissed={props.onClear}>
@@ -236,5 +237,5 @@ export const BrainGraph3D = forwardRef<BrainGraphHandle, Props>(function BrainGr
       {props.nodes.length > 0 && <Network {...props} positions={positions} palette={palette} />}
       <CameraRig ref={ref} inside={props.inside} />
     </Canvas>
-  </SceneBoundary>;
+  </SceneBoundary>}</div>;
 });

@@ -12,7 +12,7 @@ export function PageBackButton() {
       variant="quiet"
       size="sm"
       onClick={() => navigate(-1)}
-      className="mb-6 h-auto px-0"
+      className="continuum-touch-control mb-6 h-11 rounded-xl px-3"
     >
       <ArrowLeft className="h-3.5 w-3.5" /> {t("common_back")}
     </Button>

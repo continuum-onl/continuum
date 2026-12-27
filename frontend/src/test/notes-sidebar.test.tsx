@@ -39,6 +39,13 @@ afterEach(() => {
 });
 
 describe("desktop Notes sidebar", () => {
+  it("keeps the note list outside a layout-transform layer", () => {
+    render(<MemoryRouter><Notes /></MemoryRouter>);
+
+    const main = screen.getByRole("main");
+    expect(main.style.transform).toBe("");
+  });
+
   it("opens and closes through Others, retaining visibility after choosing filters and clicking elsewhere", async () => {
     vi.spyOn(window, "matchMedia").mockImplementation((query) => ({
       matches: query === "(min-width: 1024px)",

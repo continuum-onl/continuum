@@ -5,7 +5,7 @@
  */
 import type * as React from "react";
 import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import {
   Drawer,
@@ -16,17 +16,17 @@ import {
 } from "@/components/ui/drawer";
 
 const containerVariants = {
-  hidden: { y: 24, opacity: 0 },
+  hidden: { y: 8, opacity: 0 },
   visible: {
     y: 0,
     opacity: 1,
-    transition: { type: "spring", stiffness: 300, damping: 30, mass: 0.8, staggerChildren: 0.06, delayChildren: 0.08 },
+    transition: { duration: 0.2, ease: [0.22, 1, 0.36, 1], staggerChildren: 0.03 },
   },
 };
 
 export const smoothDrawerItem = {
-  hidden: { y: 16, opacity: 0 },
-  visible: { y: 0, opacity: 1, transition: { type: "spring", stiffness: 300, damping: 30, mass: 0.8 } },
+  hidden: { y: 6, opacity: 0 },
+  visible: { y: 0, opacity: 1, transition: { duration: 0.18, ease: [0.22, 1, 0.36, 1] } },
 };
 
 interface SmoothDrawerProps {
@@ -66,6 +66,7 @@ export default function SmoothDrawer({
   expandable = false,
   dragFromContent = false,
 }: SmoothDrawerProps) {
+  const reduceMotion = useReducedMotion();
   const [activeSnapPoint, setActiveSnapPoint] = useState<number | string | null>(0.32);
   const contentRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -123,19 +124,19 @@ export default function SmoothDrawer({
       <DrawerContent
         overlayClassName={overlayClassName}
         className={cn(
-          "mx-auto max-h-[88dvh] w-full max-w-lg rounded-t-3xl border-border/10 bg-background/95 pb-[env(safe-area-inset-bottom)] shadow-2xl backdrop-blur-xl sm:bottom-4 sm:rounded-3xl",
+          "mx-auto max-h-[88dvh] w-full max-w-lg rounded-t-3xl border-border/10 pb-[env(safe-area-inset-bottom)] shadow-2xl backdrop-blur-xl sm:bottom-4 sm:rounded-3xl",
           className,
           expandable && "h-[92dvh] max-h-[92dvh] sm:bottom-0 sm:rounded-b-none",
         )}
       >
         <motion.div
-          initial="hidden"
+          initial={reduceMotion ? false : "hidden"}
           animate="visible"
-          variants={containerVariants as never}
+          variants={reduceMotion ? undefined : containerVariants as never}
           ref={contentRef}
           className={cn("flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain", expandable && activeSnapPoint !== 0.92 && "overflow-y-hidden", bodyClassName)}
         >
-          <motion.div variants={smoothDrawerItem as never} className={hideHeader ? "sr-only" : undefined}>
+          <motion.div variants={reduceMotion ? undefined : smoothDrawerItem as never} className={hideHeader ? "sr-only" : undefined}>
             <DrawerHeader className="space-y-1.5 px-5 pb-2 pt-4 text-center">
               <DrawerTitle className="font-serif text-2xl tracking-tight">{title ?? ""}</DrawerTitle>
               {description && (
@@ -143,7 +144,7 @@ export default function SmoothDrawer({
               )}
             </DrawerHeader>
           </motion.div>
-          <motion.div variants={smoothDrawerItem as never} className="min-h-0 flex-1">
+          <motion.div variants={reduceMotion ? undefined : smoothDrawerItem as never} className="min-h-0 flex-1">
             {children}
           </motion.div>
         </motion.div>

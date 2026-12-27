@@ -29,8 +29,8 @@ export default function AuthShell({ eyebrow = "Continuum", title, subtitle, chil
           </Link>
         </header>
 
-        <div className="flex-1 flex flex-col justify-center max-w-sm w-full mx-auto">
-          <h1 className="font-serif text-5xl leading-[1.05] tracking-tight">{title}</h1>
+        <div className="flex-1 flex flex-col justify-center max-w-md w-full mx-auto my-8 rounded-2xl bg-card p-6 sm:p-8">
+          <h1 className="continuum-page-title">{title}</h1>
           {subtitle && <p className="mt-3 text-sm text-muted-foreground">{subtitle}</p>}
           <div className="mt-10">{children}</div>
           {footer && <div className="mt-8 text-sm text-muted-foreground">{footer}</div>}
@@ -42,7 +42,7 @@ export default function AuthShell({ eyebrow = "Continuum", title, subtitle, chil
       </section>
 
       {/* Right — typographic side */}
-      <aside className="hidden lg:flex relative items-center justify-center border-l border-border/10 bg-[#050505] overflow-hidden">
+      <aside className="hidden lg:flex relative items-center justify-center border-l border-border/10 bg-card overflow-hidden">
         <div
           className="absolute inset-0 opacity-[0.04]"
           style={{

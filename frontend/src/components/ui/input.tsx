@@ -4,11 +4,11 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const inputVariants = cva(
-  "flex h-[34px] w-full rounded-md border-0 px-3 text-[13px] transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground disabled:cursor-not-allowed disabled:opacity-50",
+  "continuum-touch-control flex h-10 w-full rounded-xl border-0 px-3 text-[16px] sm:text-[14px] transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground disabled:cursor-not-allowed disabled:opacity-50",
   {
     variants: {
       variant: {
-        default: "bg-accent text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:bg-secondary",
+        default: "bg-accent text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:bg-secondary focus-visible:ring-2 focus-visible:ring-primary/40",
         ghost: "bg-transparent text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-0 focus-visible:ring-offset-0",
       },
     },

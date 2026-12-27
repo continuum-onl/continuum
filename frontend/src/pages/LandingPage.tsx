@@ -158,9 +158,9 @@ export default function LandingPage() {
             >
               {t("lp_faq_title")}
             </h2>
-            <dl className="space-y-8">
+            <dl className="overflow-hidden rounded-2xl bg-white/[0.03] px-5 divide-y divide-white/10 sm:px-6">
               {faqs.map((f) => (
-                <div key={f.q} className="border-t border-white/[0.06] pt-6">
+                <div key={f.q} className="py-5">
                   <dt className="font-body text-base sm:text-lg text-white mb-2">{f.q}</dt>
                   <dd className="font-body text-sm sm:text-base leading-[1.75] text-[#888888]">
                     {f.a}

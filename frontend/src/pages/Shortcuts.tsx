@@ -43,9 +43,9 @@ const editor: Tip[] = [
 function TipList({ items }: { items: Tip[] }) {
   const { t } = useLanguage();
   return (
-    <ul className="divide-y divide-border/30">
+    <ul className="continuum-list mt-4 divide-y divide-border/10">
       {items.map(({ key, icon: Icon, keys, desc }) => (
-        <li key={key} className="flex items-start gap-4 py-6">
+        <li key={key} className="flex items-start gap-3 py-4">
           <Icon className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground" aria-hidden="true" />
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
@@ -55,7 +55,7 @@ function TipList({ items }: { items: Tip[] }) {
                   {keys.map((value, index) => (
                     <span key={value} className="inline-flex items-center gap-1.5">
                       {index > 0 && <span className="text-xs text-muted-foreground" aria-hidden="true">+</span>}
-                      <kbd className="rounded border border-border bg-secondary px-2 py-1 font-mono text-xs text-foreground">{value}</kbd>
+                      <kbd className="rounded-lg border border-border/10 bg-muted px-2 py-1 font-mono text-xs text-foreground">{value}</kbd>
                     </span>
                   ))}
                 </span>
@@ -77,11 +77,11 @@ export default function Shortcuts() {
   return (
     <AppLayout>
       <div className="mx-auto max-w-3xl px-4 py-6 sm:px-6 lg:py-12">
-        <Button asChild variant="quiet" size="sm" className="mb-6 px-0">
+        <Button asChild variant="quiet" size="sm" className="continuum-touch-control mb-6 rounded-xl">
           <Link to="/settings"><ArrowLeftIcon className="h-4 w-4" />{t("tips_back")}</Link>
         </Button>
         <header className="mb-8">
-          <h1 className="font-serif text-3xl text-foreground sm:text-4xl">{t("tips_title")}</h1>
+          <h1 className="continuum-page-title">{t("tips_title")}</h1>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{t("tips_intro")}</p>
         </header>
         <Tabs defaultValue={defaultTab}>
@@ -96,7 +96,7 @@ export default function Shortcuts() {
             { id: "editor", items: editor },
           ].map(({ id, items }) => (
             <TabsContent key={id} value={id} className="mt-8">
-              <h2 className="font-serif text-xl text-foreground">{t(`tips_${id}_section`)}</h2>
+              <h2 className="continuum-section-title">{t(`tips_${id}_section`)}</h2>
               {id !== "mobile" && <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{t("tips_modifier")}</p>}
               <TipList items={items} />
             </TabsContent>

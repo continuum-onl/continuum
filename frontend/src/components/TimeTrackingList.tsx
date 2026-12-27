@@ -224,7 +224,7 @@ export function TimeTrackingList({
       )}
 
       {isLoading ? (
-        <div className="divide-y divide-border/10">
+        <div className="continuum-list divide-y divide-border/10">
           {Array.from({ length: 6 }).map((_, i) => (
             <div key={i} className="flex items-center gap-3 py-4">
               <div className="h-9 w-9 animate-pulse rounded-xl bg-muted" />
@@ -239,7 +239,7 @@ export function TimeTrackingList({
           </p>
         </div>
       ) : (
-        <ul className="divide-y divide-border/10">
+        <ul className="continuum-list divide-y divide-border/10">
           {visible.map((entity) => {
             const summary = getSummaryForEntity(entity.id);
             const isOpen = openId === entity.id;
@@ -253,7 +253,7 @@ export function TimeTrackingList({
                 className="overflow-hidden transition-colors hover:bg-foreground/[0.02]"
               >
                 {/* Linha principal */}
-                <div className="flex items-center gap-3 px-1 py-5">
+                <div className="flex items-center gap-3 py-4">
                   <button
                     onClick={() => {
                       if (isProject) {
@@ -262,7 +262,7 @@ export function TimeTrackingList({
                         setOpenId(isOpen ? null : entity.id);
                       }
                     }}
-                    className="flex min-w-0 flex-1 items-center gap-3 text-left"
+                    className="continuum-touch-control flex min-w-0 flex-1 items-center gap-3 rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     aria-expanded={isProject ? undefined : isOpen}
                   >
                     <ListRowContent
@@ -274,7 +274,7 @@ export function TimeTrackingList({
                           {' · '}
                           {isProject ? (
                             <>
-                              <span className="font-mono">{summary?.formattedTotal || '00:00:00'}</span>
+                              <span className="font-mono tabular-nums">{summary?.formattedTotal || '00:00:00'}</span>
                               {' · '}
                               <span>
                                 {summary?.entriesCount ?? 0} {t('tm_sessions').toLowerCase()}
@@ -288,7 +288,7 @@ export function TimeTrackingList({
                       trailing={
                         isProject ? (
                           <div className="hidden sm:flex items-center gap-2">
-                            <span className="font-mono text-xs rounded-lg bg-accent px-2.5 py-1 text-foreground">
+                            <span className="font-mono tabular-nums text-xs rounded-lg bg-accent px-2.5 py-1 text-foreground">
                               {summary?.formattedTotal || '00:00:00'}
                             </span>
                           </div>
@@ -306,16 +306,16 @@ export function TimeTrackingList({
 
                   {isProject && (
                     <div className="flex shrink-0 items-center gap-2">
-                      <span className="flex h-5 w-5 items-center justify-center">
+                      <span className="continuum-touch-control flex h-8 w-8 shrink-0 items-center justify-center">
                         <InsightSignalBadge kind="entity" id={entity.id} className="h-5 w-5" />
                       </span>
-                      <span className="flex h-5 w-5 items-center justify-center">
+                      <span className="continuum-touch-control flex h-8 w-8 shrink-0 items-center justify-center">
                         <Button
                           type="button"
                           variant="ghost"
                           size="iconSm"
                           className={cn(
-                            'h-5 w-5 rounded-full p-0 opacity-70 transition-colors hover:opacity-100',
+                            'continuum-touch-control h-8 w-8 rounded-lg p-0 opacity-70 transition-colors hover:opacity-100',
                             entity.pinned && 'text-foreground opacity-100',
                           )}
                           onClick={(event) => void togglePinned(entity, event)}
@@ -326,12 +326,12 @@ export function TimeTrackingList({
                           <Pin className={cn('h-3 w-3', entity.pinned && 'fill-current')} />
                         </Button>
                       </span>
-                      <span className="flex h-5 w-5 items-center justify-center">
+                      <span className="continuum-touch-control flex h-8 w-8 shrink-0 items-center justify-center">
                         <Button
                           type="button"
                           variant="ghost"
                           size="iconSm"
-                          className="h-5 w-5 rounded-full p-0 text-foreground opacity-70 transition hover:opacity-100"
+                          className="continuum-touch-control h-8 w-8 rounded-lg p-0 text-foreground opacity-70 transition hover:opacity-100"
                           onClick={(event) => {
                             event.stopPropagation();
                             event.preventDefault();
@@ -353,7 +353,7 @@ export function TimeTrackingList({
                       disabled={marking}
                       title={doneToday ? t('tm_unmark_done') : t('tm_complete')}
                       className={cn(
-                        'inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors',
+                        'continuum-touch-control inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-medium transition-colors',
                         doneToday
                           ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300 hover:bg-red-500/10 hover:border-red-500/30 hover:text-red-300'
                           : 'border-border/15 text-muted-foreground hover:border-border/40 hover:bg-foreground/[0.06]',
@@ -371,7 +371,7 @@ export function TimeTrackingList({
 
                 {/* Gaveta apenas para atividades */}
                 {!isProject && isOpen && (
-                  <div className="mb-3 rounded-2xl bg-card/40 p-4 sm:p-6">
+                  <div className="mb-3 rounded-2xl bg-secondary/60 p-4 sm:p-6">
                     <div className="grid gap-4">
                       <ActivityCompletionCalendar
                         entityId={entity.id}

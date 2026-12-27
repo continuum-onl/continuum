@@ -48,10 +48,10 @@ function RevisitToggle({ lang }: { lang: Lang }) {
   const [on, setOn] = useState(isRevisitEnabled);
   const [label, desc] = REVISIT_LABEL[lang] ?? REVISIT_LABEL.en;
   return (
-    <label className="-mx-3 flex h-16 cursor-pointer items-center gap-4 rounded-xl px-3 hover:bg-secondary/60">
+    <label className="continuum-settings-row cursor-pointer hover:bg-accent/50">
       <span className="min-w-0 flex-1">
         <span className="block text-sm font-medium text-foreground/80">{label}</span>
-        <span className="mt-0.5 block truncate text-xs text-muted-foreground">{desc}</span>
+        <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">{desc}</span>
       </span>
       <Switch
         checked={on}
@@ -89,9 +89,9 @@ type RowIcon = ComponentType<{ className?: string }>;
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="space-y-4 border-t border-border/10 pt-6 first:border-t-0 first:pt-0">
-      <h2 className="font-serif text-xl text-foreground">{title}</h2>
-      <div>{children}</div>
+    <section className="space-y-3">
+      <h2 className="px-4 text-sm font-semibold text-muted-foreground">{title}</h2>
+      <div className="continuum-list divide-y divide-border/10">{children}</div>
     </section>
   );
 }
@@ -112,13 +112,13 @@ function ActionRow({ icon: Icon, label, description, onClick, href, disabled = f
       <Icon className={`h-5 w-5 shrink-0 transition-colors ${destructive ? "text-destructive" : "text-muted-foreground group-hover:text-foreground"}`} />
       <span className="min-w-0 flex-1 text-left">
         <span className={`block text-sm font-medium ${destructive ? "text-destructive" : "text-foreground/80 group-hover:text-foreground"}`}>{label}</span>
-        {description && <span className="mt-0.5 block truncate text-xs text-muted-foreground">{description}</span>}
+        {description && <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">{description}</span>}
       </span>
       <ChevronRightIcon className="h-4 w-4 shrink-0 text-muted-foreground/60 transition-[color,opacity,transform] duration-150 group-hover:translate-x-0.5 group-hover:text-foreground group-hover:opacity-100" />
     </>
   );
   const className =
-    "group -mx-3 flex h-16 w-[calc(100%+1.5rem)] items-center gap-4 rounded-xl border border-transparent px-3 py-0 transition-[background-color,border-color,box-shadow,color] duration-150 hover:border-border/10 hover:bg-secondary/60 hover:text-foreground hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-60";
+    "continuum-settings-row group hover:bg-accent/50 hover:text-foreground active:bg-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-60";
 
   if (href) {
     const external = href.startsWith("http");
@@ -285,7 +285,8 @@ export default function SettingsPage() {
 
   return (
     <AppLayout>
-      <div className="mx-auto max-w-5xl space-y-7 px-4 py-6 sm:px-6 lg:px-10 lg:py-12">
+      <div className="mx-auto max-w-5xl space-y-7 px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
+        <header><h1 className="continuum-page-title">{t("nav_settings")}</h1></header>
         {/* 1. Conta e Assinatura */}
         <Section title={title("account")}>
           <ActionRow icon={VisionIcon} label={t("profile_continuumSubscription")} onClick={() => setSubscriptionOpen(true)} />

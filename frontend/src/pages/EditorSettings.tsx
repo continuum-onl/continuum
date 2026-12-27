@@ -76,9 +76,9 @@ export default function EditorSettingsPage() {
             {wallpaperUrl && <div aria-hidden="true" className="absolute inset-0 bg-background/55" />}
 
             <div className="relative flex h-full flex-col">
-              <header className="flex shrink-0 items-center justify-between border-b border-border/5 bg-background/70 px-4 pb-3 pt-[calc(env(safe-area-inset-top)+0.75rem)] backdrop-blur-md lg:pt-3">
+              <header className="flex shrink-0 items-center justify-between border-b border-border/10 bg-background/70 px-4 pb-3 pt-[calc(env(safe-area-inset-top)+0.75rem)] backdrop-blur-md lg:pt-3">
                 <div className="flex items-center gap-2">
-                  <Button type="button" variant="ghost" size="icon" aria-label={t("common_back")} onClick={() => navigate(-1)} className="h-8 w-8 text-muted-foreground hover:text-foreground">
+                  <Button type="button" variant="ghost" size="icon" aria-label={t("common_back")} onClick={() => navigate(-1)} className="continuum-touch-control h-8 w-8 text-muted-foreground hover:text-foreground">
                     <ArrowLeftIcon className="h-4 w-4" />
                   </Button>
                   <div className="mx-2 h-4 w-px bg-border/10" />
@@ -126,12 +126,12 @@ export default function EditorSettingsPage() {
 
           <div className="pointer-events-none absolute inset-x-0 bottom-[calc(6rem+var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)))] flex flex-col items-center gap-2 px-3 lg:bottom-6">
             {panel && (
-              <div className="pointer-events-auto w-full max-w-md max-h-[45dvh] overflow-y-auto rounded-2xl border border-border/10 bg-background/80 px-4 shadow-lg backdrop-blur-xl animate-in fade-in slide-in-from-bottom-2">
+              <div className="pointer-events-auto w-full max-w-md max-h-[45dvh] overflow-y-auto rounded-2xl bg-background/80 px-4 shadow-lg backdrop-blur-xl animate-in fade-in slide-in-from-bottom-2">
                 {panel === "text" ? (
-                  <div className="space-y-4 py-4">
-                    <div className="flex items-center justify-between">
+                  <div className="divide-y divide-border/10 py-2">
+                    <div className="flex items-center justify-between gap-3 py-3">
                       <p className="text-[10px] uppercase tracking-[0.28em] text-muted-foreground">{t("profile_noteFontSize")}</p>
-                      <Button type="button" variant="ghost" size="sm" onClick={resetNoteFontScale} className="h-6 px-2 text-[10px] normal-case text-muted-foreground">
+                      <Button type="button" variant="ghost" size="sm" onClick={resetNoteFontScale} className="continuum-touch-control h-8 px-2 text-xs normal-case text-muted-foreground">
                         {t("common_reset")}
                       </Button>
                     </div>
@@ -139,9 +139,9 @@ export default function EditorSettingsPage() {
                       ["profile_fontTitle", draftNoteTitleScale, updateTitleScale],
                       ["profile_fontBody", draftNoteBodyScale, updateBodyScale],
                     ] as const).map(([label, value, update]) => (
-                      <div key={label} className="flex items-center gap-3">
+                      <div key={label} className="flex items-center gap-3 py-4">
                         <Label className="w-14 shrink-0 text-[11px] text-muted-foreground">{t(label)}</Label>
-                        <input type="range" min={80} max={180} step={5} value={value} onChange={(e) => update(Number(e.target.value))} className="h-1 flex-1 accent-primary" />
+                        <input type="range" min={80} max={180} step={5} value={value} onChange={(e) => update(Number(e.target.value))} className="continuum-touch-control h-6 min-w-0 flex-1 accent-primary" />
                         <span className="w-9 text-right font-mono text-[10px] text-muted-foreground">{value}%</span>
                       </div>
                     ))}

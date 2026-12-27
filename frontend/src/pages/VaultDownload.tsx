@@ -64,25 +64,25 @@ export default function VaultDownload() {
   return (
     <AppLayout>
       <div className="flex flex-col items-center justify-center min-h-[calc(100vh-3.5rem)] px-4 text-center">
-        <Card className="max-w-xl w-full border-border/70 bg-card/80 p-8 shadow-lg">
+        <Card className="max-w-xl w-full rounded-2xl bg-card p-6 sm:p-8">
           <div className="flex flex-col items-center gap-4">
             {status === "loading" && (
               <>
                 <Loader2 className="w-6 h-6 animate-spin text-primary" />
-                <h1 className="text-lg font-semibold">{t("gr_vd_downloading")}</h1>
+                <h1 className="continuum-section-title">{t("gr_vd_downloading")}</h1>
                 <p className="text-sm text-muted-foreground">{t("gr_vd_downloading_desc")}</p>
               </>
             )}
             {status === "success" && (
               <>
                 <Download className="w-10 h-10 text-primary" />
-                <h1 className="text-lg font-semibold">{t("gr_vd_started")}</h1>
+                <h1 className="continuum-section-title">{t("gr_vd_started")}</h1>
                 <p className="text-sm text-muted-foreground">{t("gr_vd_started_desc")}</p>
               </>
             )}
             {status === "error" && (
               <>
-                <h1 className="text-lg font-semibold">{t("gr_vd_failed_title")}</h1>
+                <h1 className="continuum-section-title">{t("gr_vd_failed_title")}</h1>
                 <p className="text-sm text-destructive">{errorMessage}</p>
               </>
             )}

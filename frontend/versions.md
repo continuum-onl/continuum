@@ -4,6 +4,23 @@ Every notable change to Continuum, from the first release to the latest version.
 
 ---
 
+v1.5.0 — Dec 27, 2026
+
+- Appearance: Unified navigation, lists, settings and dialogs across the app, with cleaner surfaces and subtle separators.
+- Themes: Charcoal now uses the former Classic palette and is the default; Classic is now Black, with pure black backgrounds and an OLED scrolling notice.
+- Touch: Removed lingering highlights after taps while preserving mouse and keyboard feedback.
+- Reading: Simplified page headings and improved readability on desktop and mobile.
+- Shortcuts: Added a multilingual Shortcuts & Gestures guide in Settings, covering mobile gestures and desktop keyboard shortcuts.
+- Motion: Added smoother page transitions, touch feedback, menus, dialogs and drawers, plus subtle list entrances with reduced-motion support.
+- Drawers: Bottom sheets now use elevated theme surfaces instead of pure black.
+- Resilience: Added recoverable error screens and an offline connection notice.
+- Performance: The 3D graph now loads on demand and pauses when hidden; reduced unnecessary editor updates.
+- Forms: Prevented duplicate submissions when creating entities, signing in or recovering a password.
+- Settings: Added email preferences for None, Essential or All emails.
+- Google Sign-in: Login errors now stay visible with details and a retry button.
+
+---
+
 v1.4.1 — Dec 02, 2026
 
 - Notes: Added daily review with spaced repetition, unfinished thoughts and time capsules, plus a Settings toggle.

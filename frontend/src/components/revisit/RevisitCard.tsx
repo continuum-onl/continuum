@@ -120,7 +120,7 @@ export function RevisitCard({ notes, compact = false }: { notes: NoteLite[]; com
         <PlayIcon className="h-5 w-5" />
       </button>
     ) : (
-      <button type="button" onClick={() => setOpen(true)} className="group mb-4 inline-flex items-center gap-2 rounded-full border border-border/20 bg-card/50 py-1.5 pl-2.5 pr-1.5 text-xs text-muted-foreground transition-colors hover:border-primary/30 hover:text-foreground">
+      <button type="button" onClick={() => setOpen(true)} className="group mb-4 inline-flex items-center gap-2 rounded-full border border-border/20 bg-secondary/60 py-1.5 pl-2.5 pr-1.5 text-xs text-muted-foreground transition-colors hover:border-primary/30 hover:text-foreground">
         <SparklesIcon className="h-4 w-4 text-primary" />
         {t.title}
         <span className="min-w-5 rounded-full bg-primary/15 px-1.5 py-0.5 text-center text-[10px] font-medium text-primary">{count}</span>
@@ -140,7 +140,7 @@ export function RevisitCard({ notes, compact = false }: { notes: NoteLite[]; com
         </div>
       ))}
       {pick && (
-        <div className="rounded-2xl border border-border/20 bg-card/60 p-4">
+        <div className="rounded-2xl border border-border/20 bg-secondary/60 p-4">
           <Label icon={BookOpenIcon}>{t.shuffle}</Label>
           <button className="mt-3 block w-full text-left" onClick={() => navigate(`/notes/${pick.id}`)}>
             <h3 className="font-serif text-xl leading-tight text-foreground">{pick.title || "—"}</h3>
@@ -168,7 +168,7 @@ export function RevisitCard({ notes, compact = false }: { notes: NoteLite[]; com
         </div>
       )}
       {shown.length > 0 && (
-        <div className="rounded-2xl border border-border/20 bg-card/60 p-4">
+        <div className="rounded-2xl border border-border/20 bg-secondary/60 p-4">
           <Label icon={QuestionMarkCircleIcon}>{shown.length} {t.loops}</Label>
           <ul className="mt-2 divide-y divide-border/10">
             {shown.map((l) => (
