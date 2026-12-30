@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-  <url>
-    <loc>https://continuum.onl/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-
+  <url><loc>https://continuum.onl/</loc></url>
+  <url><loc>https://continuum.onl/about</loc></url>
+  <url><loc>https://continuum.onl/pricing</loc></url>
+  <url><loc>https://continuum.onl/product-guide.html</loc></url>
+  <url><loc>https://continuum.onl/versions</loc></url>
+  <url><loc>https://continuum.onl/support</loc></url>
+  <url><loc>https://continuum.onl/privacy</loc></url>
+  <url><loc>https://continuum.onl/terms</loc></url>
 </urlset>

@@ -1,0 +1,24 @@
+# Continuum
+
+> Open-source personal journal and connected-notes app for daily writing, people and project context, knowledge graphs, and resurfacing relevant thoughts.
+
+Official site: https://continuum.onl/. Public information only: private notes and account data require sign-in. Product facts were reviewed on 2026-12-30; live account limits and checkout take precedence over this reference.
+
+## Product reference
+
+- [Complete plain-text reference](https://continuum.onl/llms-full.txt): Features, FREE and VISION plans, regional price display, limitations, devices, languages, shortcuts and common questions.
+- [Product guide](https://continuum.onl/product-guide.html): The same reference in readable HTML, available without JavaScript or sign-in.
+- [About Continuum](https://continuum.onl/about): Purpose and open-source project.
+- [Plans and pricing](https://continuum.onl/pricing): Public comparison; final localized paid price is confirmed at checkout.
+- [Changelog](https://continuum.onl/versions): Release history.
+
+## Policies and help
+
+- [Support](https://continuum.onl/support): Help and contact addresses.
+- [Privacy Policy](https://continuum.onl/privacy): Published data-handling policy.
+- [Terms of Service](https://continuum.onl/terms): Content ownership, subscriptions, cancellation and account terms.
+- [Source code](https://github.com/continuum-onl/continuum): Inspect the project and its license.
+
+## Important qualifications
+
+FREE includes 50 notes and 2 total workspaces. The public page lists 20 entities but the checked-in server properties configure 25; confirm the account's displayed limits rather than asserting a verified live allowance. VISION offers unlimited notes, entities, workspaces and history, not unlimited file storage. The visitor price display uses 7.90 BRL/EUR/USD where supported; the localized checkout amount is authoritative. The # editor command links notes, not tags. No indexing, ranking, AI recommendation, encryption or compliance guarantees are made.

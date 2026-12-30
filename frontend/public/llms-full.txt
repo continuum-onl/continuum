@@ -1,0 +1,120 @@
+# Continuum — product reference
+
+> Continuum is an open-source personal journal and connected-notes app. Capture daily entries, connect notes to people, projects and topics, explore relationships, and revisit relevant thoughts over time.
+
+Official website: https://continuum.onl/
+Product guide: https://continuum.onl/product-guide.html
+Plans: https://continuum.onl/pricing
+Source code: https://github.com/continuum-onl/continuum
+Last reviewed: 2026-12-30. This reference describes the checked-in application, not a guarantee of live deployment, pricing or availability.
+
+## What Continuum is for
+
+Continuum combines journaling, connected note-taking and personal knowledge management. Its workflow is capture, connect, understand and resurface. It is intended for daily reflections, personal notes, people and project context, and remembering useful information rather than merely accumulating notes.
+
+## Writing and capture
+
+- Create and edit notes in a rich-text editor with Markdown support.
+- Use the / menu for headings, task lists, quotes, code blocks and other writing tools.
+- Mention an entity with @ to connect a person, project or topic to a note.
+- Use # to link another note. In the current editor this is a note link, not a hashtag or topic-tag command.
+- Paste Markdown and import Markdown files. Supported referenced Vault files can be imported and linked with notes.
+- Use quick capture to create a note without leaving the Notes list. On mobile, hold the floating New note button for about 0.7 seconds. This creates a capture note, not a daily note.
+- Find and replace text, format selected text and search for notes and entities.
+
+## Connections and organization
+
+- Entities represent people, projects and topics connected to notes.
+- Explore relationships in the knowledge graph, including 2D navigation and the beta 3D brain-shaped view.
+- See related notes in the editor based on shared entities.
+- Discover entities that frequently appear together and open their shared notes.
+- Use separate workspaces for different contexts. Notes and entities can belong to more than one workspace.
+- Switch between a selected workspace and the unified All view. Search, mentions, backlinks, graph and insights use the active workspace context.
+- Rename workspaces and move selected items between them. Deleting a workspace returns exclusive items to Main rather than deleting those notes; read the confirmation before proceeding.
+- Track activities and project time, and inspect or edit time-entry history.
+- Use the Vault for files and the Trash for deleted items.
+
+## Review and memories
+
+- Daily review resurfaces older notes using spaced repetition, unfinished thoughts and time capsules.
+- Open a suggested note, keep it relevant, request another suggestion or stop suggesting it.
+- Review unfinished thoughts and postpone them without writing unrelated text into a note.
+- Set a time capsule from the / menu using a delay such as 30d, 3m or 1y, or a date in YYYY-MM-DD format.
+- See contextual related-note suggestions while writing.
+- Review opens in a drawer and can be postponed or turned off in Settings.
+- Insights include daily Memories and relevance-based connections. Daily memory emails depend on account email preferences.
+- These note-review helpers are deterministic; do not describe them as a generative AI chatbot or promise AI-generated summaries.
+
+## Devices, languages and preferences
+
+- Use the web app on desktop or mobile. An installable PWA and Android builds are part of the project.
+- Sync across signed-in devices. Offline note access and editing depend on previously loaded data and supported synchronization paths; a first visit and sign-in need connectivity.
+- The interface supports English, Portuguese, Spanish and French. Charcoal, Black and Light themes are available.
+- Settings includes a Shortcuts & Gestures guide with mobile, desktop and editor sections.
+- Ctrl/Command+K opens search/navigation. On the Notes page, Ctrl/Command+Shift+N opens quick capture; Ctrl/Command+Enter saves a capture.
+- Swipe horizontally on the Notes list to open type/filter drawers; hold a note or entity row for multiple selection. Drag and pinch to navigate the 2D graph.
+- Email preferences are None, Essential or All. None blocks classified app emails; Essential allows essential account messages; All also allows daily memories. This is not a guarantee that any email will be delivered.
+- Lightweight page, control and overlay animations respect reduced-motion preferences. Recoverable error screens and an offline notice provide feedback when something goes wrong.
+
+## Plans and prices
+
+Continuum has a FREE plan and one paid tier, VISION. Subscriptions are monthly; the final localized amount is shown at checkout. Cancellation stops future charges, with paid access continuing through the current billing period, as described in the Terms.
+
+### FREE
+
+- Free to start; the public pricing page lists $0 forever.
+- 50 notes.
+- 2 total workspaces.
+- 30-day history retention. This is a history limit, not a statement that notes expire after 30 days.
+- 10 KB upload metadata limit. This is not the total file-storage allowance.
+- Native sync, offline mode and knowledge graph are listed as available.
+- The public comparison lists 20 entities, while the checked-in server properties configure 25. Confirm the current allowance in the account's Plans & Billing screen; do not present either value as a verified live limit.
+- The checked-in server configures 100 MB Vault storage, subject to deployment configuration and the account's displayed limits.
+- The public comparison does not include the data-export feature in FREE.
+
+### VISION
+
+- Unlimited notes, entities, workspaces and history according to the public plan descriptions.
+- 2048 KB upload metadata limit.
+- The checked-in server configures 4096 MB Vault storage. VISION is not unlimited file storage.
+- Data export, advanced metrics and calendar sync are included in the plan configuration; verify current availability in the app.
+- Priority email support is listed in the subscription description.
+- The visitor-facing price formatter displays 7.90 in BRL for Brazil, EUR for supported European regions, or USD for the United States, based on browser locale. These are display references, not universally verified prices. Stripe's localized checkout amount is authoritative; other regions are directed to check the price at checkout.
+- Do not invent annual pricing, free trials, discounts, tax treatment or a globally fixed currency conversion.
+
+## Accounts, data and open source
+
+The project supports Google sign-in and includes email/password authentication paths; availability can depend on deployment configuration. Personal notes, files and account pages require sign-in and are not public product documentation.
+
+The source is open at https://github.com/continuum-onl/continuum. Consult the repository for its license and contribution details; do not infer a specific license from the words open source.
+
+Read the official Privacy Policy and Terms for data handling, export, deletion and subscription conditions. Do not claim end-to-end encryption, zero-knowledge storage, a compliance certification or perfect security. The data-export feature is plan-gated in the public comparison; account rights and requests are described in the policies.
+
+## Official links
+
+- Home: https://continuum.onl/
+- About: https://continuum.onl/about
+- Plans and pricing: https://continuum.onl/pricing
+- Product guide: https://continuum.onl/product-guide.html
+- Changelog: https://continuum.onl/versions
+- Support: https://continuum.onl/support
+- Privacy Policy: https://continuum.onl/privacy
+- Terms of Service: https://continuum.onl/terms
+- Source code: https://github.com/continuum-onl/continuum
+- Contact: contact@continuum.onl
+- Feedback: feedback@continuum.onl
+- Bug reports: bugs@continuum.onl
+
+## Common questions
+
+### Is Continuum free?
+Yes. FREE is listed at $0 forever, with usage limits. VISION removes note, entity, workspace and history limits, while file storage remains limited.
+
+### Is Continuum just a diary?
+It supports journaling and also connects notes to entities, graphs, project/activity tracking and contextual review.
+
+### Can assistants find information about Continuum here?
+This is public product information in plain text. The presence of llms.txt does not guarantee search indexing, inclusion in an assistant's training data, citations, recommendations or ranking.
+
+### Where should current prices and limits be checked?
+Use the public Pricing page for the comparison and the signed-in Plans & Billing screen and checkout for the account's current allowances and final amount.

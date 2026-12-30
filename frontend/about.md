@@ -23,6 +23,8 @@ The experience follows four simple steps:
 3. **Understand** — Explore relationships through your knowledge graph.
 4. **Resurface** — Bring relevant knowledge back into your workflow.
 
+For a detailed overview of features, plans, devices and shortcuts, read the [Continuum product guide](https://continuum.onl/product-guide.html).
+
 ## How it works
 
 When you use Continuum, your information moves through a simple, transparent architecture:

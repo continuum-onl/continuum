@@ -1,3 +1,5 @@
+# Public product information may be crawled by search engines and assistants.
+# Private app pages require authentication; robots.txt is not access control.
 User-agent: Googlebot
 Allow: /
 

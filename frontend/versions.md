@@ -4,6 +4,13 @@ Every notable change to Continuum, from the first release to the latest version.
 
 ---
 
+v1.5.2 — Dec 30, 2026
+
+- Discovery: Added a public product guide plus `llms.txt` and `llms-full.txt` references detailing Continuum features, plans and pricing.
+- SEO: Expanded the sitemap to include all public pages and updated page titles, descriptions and sharing metadata.
+- About: Added a link to the public product guide from the About page.
+- Crawlers: Preserved crawler rules and kept AI references limited to public product pages.
+
 v1.5.1 — Dec 27, 2026
 - Fix npm lockfile for APK build
 

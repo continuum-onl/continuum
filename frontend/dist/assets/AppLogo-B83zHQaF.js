@@ -1,0 +1,1 @@
+import{r as o,j as t}from"./main-DGEJ783e.js";const s=o.forwardRef(({className:r="w-7 h-7"},a)=>t.jsx("img",{ref:a,src:"/icon-transparent.png",alt:"Continuum",className:`${r} object-contain`,"aria-hidden":"true"}));s.displayName="AppLogo";export{s as A};

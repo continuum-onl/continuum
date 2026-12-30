@@ -4,14 +4,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" /><!-- Primary SEO -->
-<title>Continuum — Personal Journal App</title>
+<title>Continuum — Personal Journal & Connected Notes</title>
 <meta
   name="description"
-  content="Continuum is a personal journal app for daily entries, thoughts and memories. Write in markdown, connect people and projects, and revisit your story."
+  content="An open-source personal journal for daily writing and connected notes. Link people and projects, explore your knowledge graph, and revisit what matters. Start free."
 />
 <meta name="author" content="Continuum" />
-<meta name="robots" content="index, follow" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
 <link rel="canonical" href="https://continuum.onl/" />
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Continuum information for AI assistants" />
 
 <!-- Load Inter Bold (wght 700) from Google Fonts -->
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700&display=swap" rel="stylesheet">
@@ -28,10 +29,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://continuum.onl/" />
 <meta property="og:site_name" content="Continuum" />
-<meta property="og:title" content="Continuum — Personal Journal App" />
+<meta property="og:title" content="Continuum — Personal Journal & Connected Notes" />
 <meta
   property="og:description"
-  content="Continuum is a personal journal app for daily entries, thoughts and memories. Write in markdown, connect people and projects, and revisit your story."
+  content="An open-source personal journal for daily writing and connected notes. Link people and projects, explore your knowledge graph, and revisit what matters. Start free."
 />
 <meta
   property="og:image"
@@ -40,10 +41,10 @@
 
 <!-- Twitter / X -->
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Continuum — Personal Journal App" />
+<meta name="twitter:title" content="Continuum — Personal Journal & Connected Notes" />
 <meta
   name="twitter:description"
-  content="Continuum is a personal journal app for daily entries, thoughts and memories. Write in markdown, connect people and projects, and revisit your story."
+  content="An open-source personal journal for daily writing and connected notes. Link people and projects, explore your knowledge graph, and revisit what matters. Start free."
 />
 <meta
   name="twitter:image"
@@ -52,26 +53,65 @@
 
 <!-- Structured Data -->
 <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Continuum",
-    "applicationCategory": "ProductivityApplication",
-    "operatingSystem": "Web",
-    "description": "A personal journal app for daily entries, thoughts and memories. Write in markdown, connect people and projects, and revisit your story.",
-    "url": "https://continuum.onl/",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://continuum.onl/#website",
+      "name": "Continuum",
+      "url": "https://continuum.onl/",
+      "inLanguage": [
+        "en",
+        "pt",
+        "es",
+        "fr"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://continuum.onl/#application",
+      "name": "Continuum",
+      "applicationCategory": "ProductivityApplication",
+      "operatingSystem": "Web, Android",
+      "description": "An open-source personal journal and connected-notes app for daily writing, knowledge graphs and resurfacing relevant thoughts.",
+      "url": "https://continuum.onl/",
+      "isAccessibleForFree": true,
+      "inLanguage": [
+        "en",
+        "pt",
+        "es",
+        "fr"
+      ],
+      "featureList": [
+        "Daily journaling and Markdown notes",
+        "Entity mentions and linked notes",
+        "Workspace organization",
+        "2D knowledge graph and beta 3D view",
+        "Daily review and time capsules",
+        "Project and activity time tracking",
+        "FREE and VISION plans"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "name": "FREE",
+        "price": "0",
+        "priceCurrency": "USD",
+        "url": "https://continuum.onl/pricing"
+      },
+      "sameAs": [
+        "https://github.com/continuum-onl/continuum"
+      ]
     }
-  }
+  ]
+}
 </script>
 
   </head>
 
   <body>
     <div id="root"></div>
+    <noscript><p>Continuum is an open-source personal journal and connected-notes app. The app requires JavaScript. Read the <a href="/product-guide.html">product guide, features and plans</a> without JavaScript.</p></noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

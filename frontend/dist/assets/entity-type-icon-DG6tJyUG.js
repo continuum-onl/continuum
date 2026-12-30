@@ -1,0 +1,1 @@
+import{j as s}from"./main-DGEJ783e.js";import{g as r}from"./AppLayout-BIPtiZCu.js";import{a as f}from"./InsightSignal-CKpuCBGe.js";import{a as e,b as m,F as n}from"./UserIcon-CULV4XyN.js";const R={PERSON:n,PROJECT:m,ORGANIZATION:e,ACTIVITY:f,TOPIC:r};function O({type:o,className:a}){const t=R[o??""]??r;return s.jsx(t,{className:a})}export{O as E};

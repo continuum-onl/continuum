@@ -1,0 +1,1 @@
+import{u as o,a as n,j as a,B as e}from"./main-DGEJ783e.js";import{F as r}from"./ArrowLeftIcon-BkjZOP4W.js";function i(){const s=o(),{t}=n();return a.jsxs(e,{variant:"quiet",size:"sm",onClick:()=>s(-1),className:"continuum-touch-control mb-6 h-11 rounded-xl px-3",children:[a.jsx(r,{className:"h-3.5 w-3.5"})," ",t("common_back")]})}export{i as P};
